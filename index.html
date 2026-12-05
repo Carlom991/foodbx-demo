@@ -238,7 +238,7 @@ details.faq{border-bottom:1px solid var(--line);padding:12px 0}details.faq summa
       <li><b class="n">3</b><div><strong>The courier drops at the locker</strong><span>They type the code on the screen, a door opens, they leave. Nobody enters the building.</span></div></li>
       <li><b class="n">4</b><div><strong>Scan your QR, grab and go</strong><span>15 minutes to collect, +15 for £0.50 if the lecture overruns. Then rate it.</span></div></li>
     </ol>
-    <img class="gimg cut" src="img/highfive.webp" alt="Two students high-fiving, takeaway bags in hand">
+    <img class="gimg cut" src="./highfive.webp" alt="Two students high-fiving, takeaway bags in hand">
     <div class="btnrow"><a class="go" href="#courier">Next: the courier's view</a></div>
     <div class="note-box">Campus, lockers, what3words addresses, advertisers and figures in this prototype are sample data. Replace the locker list with your real sites and their real what3words squares before launch.</div>
   </aside>
@@ -259,7 +259,7 @@ details.faq{border-bottom:1px solid var(--line);padding:12px 0}details.faq summa
       <li><b class="n">3</b><div><strong>Type the code on the locker</strong><span>The right door pops for the right size and temperature.</span></div></li>
       <li><b class="n">4</b><div><strong>Rate the drop</strong><span>Rider feedback flags hard-to-find sites and faulty doors to ops.</span></div></li>
     </ol>
-    <img class="gimg photo" src="img/campus.webp" alt="A courier dropping food at a Foodbx locker on campus">
+    <img class="gimg photo" src="./campus.webp" alt="A courier dropping food at a Foodbx locker on campus">
     <div class="btnrow"><a class="go" href="#locker">Open the locker screen</a><a class="go ghost" href="#student">Back to student</a></div>
   </aside>
 </section>
@@ -337,7 +337,7 @@ details.faq{border-bottom:1px solid var(--line);padding:12px 0}details.faq summa
           <div class="card small"><strong>On the hardware</strong><p class="muted" style="margin:6px 0 0">The main screen and the side screen both run the retail media loop between drops. Keys 0–9, Backspace and Enter work on the keypad here.</p></div>
           <div class="sidescreen" id="sidescreen" aria-label="Side screen"></div>
         </div>
-        <img class="gimg photo" style="margin-top:14px;aspect-ratio:4/3;object-position:center 30%" src="img/atlocker.webp" alt="Students collecting food from a Foodbx locker">
+        <img class="gimg photo" style="margin-top:14px;aspect-ratio:4/3;object-position:center 30%" src="./atlocker.webp" alt="Students collecting food from a Foodbx locker">
       </div>
     </div>
   </div>
@@ -478,12 +478,12 @@ bike:u=>`<svg viewBox="0 0 240 190" aria-hidden="true">
 function adArt(a){const u='ad'+(++adN);return `<div class="prod">${PROD[a.id](u)}<span class="tag${a.id==='bike'?' tl':''}">${esc(a.tag)}</span></div>`}
 function adHTML(slot,i,extra=''){const a=ADS[((i%ADS.length)+ADS.length)%ADS.length];
  if(lastAd[slot]!==a.id){lastAd[slot]=a.id;const m=S.media[slot]||(S.media[slot]={i:0,c:0});m.i++;save()}
- return `<button class="ad ${extra}" data-act="adclick" data-slot="${slot}" style="--shade:${a.shade};color:${a.ink}"><img class="adimg" src="img/ad-${a.id}.jpg" alt="${esc(a.brand)} advert photo"><span class="shade"></span><span class="adin"><span class="adtx"><span class="lab">Sponsored · ${esc(a.brand)}</span><h4>${esc(a.head)}</h4><p>${esc(a.line)}</p><span class="pill">${esc(a.cta)} →</span></span></span><span class="tag">${esc(a.tag)}</span></button>`}
+ return `<button class="ad ${extra}" data-act="adclick" data-slot="${slot}" style="--shade:${a.shade};color:${a.ink}"><img class="adimg" src="./ad-${a.id}.jpg" alt="${esc(a.brand)} advert photo"><span class="shade"></span><span class="adin"><span class="adtx"><span class="lab">Sponsored · ${esc(a.brand)}</span><h4>${esc(a.head)}</h4><p>${esc(a.line)}</p><span class="pill">${esc(a.cta)} →</span></span></span><span class="tag">${esc(a.tag)}</span></button>`}
 
 /* ---------- student app ---------- */
 const ICON={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',orders:'<rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',help:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14M12 17.5v.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
 const STAR='<svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg>';
-function hero(fr){return `<div class="hero" id="hero">${fr.map((f,i)=>`<div class="mood ${i?'':'on'}" style="--w:${f.w||128}px"><div class="mt"><strong>${esc(f.t)}</strong><span>${esc(f.s)}</span></div><img src="img/${f.img}.webp" alt="${esc(f.alt||'')}"></div>`).join('')}${fr.length>1?`<div class="mdots">${fr.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>`}
+function hero(fr){return `<div class="hero" id="hero">${fr.map((f,i)=>`<div class="mood ${i?'':'on'}" style="--w:${f.w||128}px"><div class="mt"><strong>${esc(f.t)}</strong><span>${esc(f.s)}</span></div><img src="./${f.img}.webp" alt="${esc(f.alt||'')}"></div>`).join('')}${fr.length>1?`<div class="mdots">${fr.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>`}
 const M={hangry:{img:'hangry',alt:'Student in an orange hoodie looking hungry'},jump:{img:'jump',alt:'Student jumping for joy with a takeaway bag'},highfive:{img:'highfive',alt:'Two students high-fiving',w:160},grad:{img:'grad',alt:'Graduate celebrating with a takeaway bag'},riding:{img:'riding',alt:'Courier riding a scooter',w:160},courier:{img:'courier',alt:'Courier giving a thumbs up'},cheer:{img:'cheer',alt:'Student in a yellow jumper cheering with a takeaway bag',w:118}};
 const F=(k,t,s)=>({...M[k],t,s});
 function moodHook(el){if(!el)return;const h=el.querySelector('.hero');if(!h)return;const ms=h.querySelectorAll('.mood'),ds=h.querySelectorAll('.mdots i');
@@ -506,19 +506,19 @@ function activeCard(o){const L=lk(o.locker);
 function sHome(){
  const act=S.orders.filter(o=>o.status==='awaiting'||o.status==='dropped');
  const hr=new Date().getHours();const g=hr<12?'Morning':hr<18?'Afternoon':'Evening';
- return `<div class="apphead"><div><span class="muted small">${CAMPUS.name}</span><h2>${g}, Sam</h2></div><span class="avatar" aria-label="Profile"><img src="img/face.webp" alt=""></span></div>
+ return `<div class="apphead"><div><span class="muted small">${CAMPUS.name}</span><h2>${g}, Sam</h2></div><span class="avatar" aria-label="Profile"><img src="./face.webp" alt=""></span></div>
  ${hero([F('hangry','Hangry in the library?','Order in your usual app. Collect from the locker.'),F('cheer','Code in the note. Rider on the way.','Keep studying, we\'ll ping you.'),F('grad',"Dinner's in the box.",'Hot, safe and waiting for you.')])}
  ${act.map(activeCard).join('')}
  <button class="cta" data-act="sv" data-v="new">Get a locker code</button>
  <p class="hand" style="text-align:center;margin:8px 0 0">works with Deliveroo, Uber Eats, Just Eat & more</p>
  <h3 class="sec">Lockers near you</h3>
- <div class="list">${LOCKERS.map(L=>{const f=free(L.id);const temps=TEMPS.filter(t=>f.some(d=>d.temp===t));return `<button class="card lrow" data-act="newat" data-l="${L.id}"><span class="pin"><img src="img/locker-${L.id}.webp" alt="${esc(L.name)} locker"></span><span><strong>${esc(L.name)}</strong><span>${L.walk} min walk · ${esc(L.spot)}</span></span><span class="free">${f.length} free<span class="dots">${temps.map(t=>`<i class="t-${t}" title="${t}"></i>`).join('')}</span></span></button>`}).join('')}</div>
+ <div class="list">${LOCKERS.map(L=>{const f=free(L.id);const temps=TEMPS.filter(t=>f.some(d=>d.temp===t));return `<button class="card lrow" data-act="newat" data-l="${L.id}"><span class="pin"><img src="./locker-${L.id}.webp" alt="${esc(L.name)} locker"></span><span><strong>${esc(L.name)}</strong><span>${L.walk} min walk · ${esc(L.spot)}</span></span><span class="free">${f.length} free<span class="dots">${temps.map(t=>`<i class="t-${t}" title="${t}"></i>`).join('')}</span></span></button>`}).join('')}</div>
  ${adHTML('app-home',Math.floor(Date.now()/60000))}`}
 function sNew(){const d=S.draft;
  const temps=TEMPS.map(t=>{const n=fits(d.locker,d.size,t).length;return `<button class="opt" data-act="draft" data-k="temp" data-v="${t}" aria-pressed="${d.temp===t}" ${n?'':'disabled'}><strong>${t}</strong><small>${n?n+' free':'Full'}</small></button>`}).join('');
  const okNow=fits(d.locker,d.size,d.temp).length>0;
  return `${back()}${hero([F('hangry','What are we craving?','Pick a locker and a bay.'),F('cheer','Nearly there','One tap makes your code.')])}<h2 style="font-size:26px;margin-bottom:4px">New locker code</h2><p class="muted" style="margin:0 0 6px;font-size:15px">Your code works for one drop, for the next 3 hours.</p>
- <h3 class="sec">Which locker?</h3><div class="choice">${LOCKERS.map(L=>`<button class="opt" data-act="draft" data-k="locker" data-v="${L.id}" aria-pressed="${d.locker===L.id}"><span class="lopt"><img class="lthumb" src="img/locker-${L.id}.webp" alt=""><span><strong>${esc(L.name)}</strong><br><small>${esc(L.spot)}</small></span></span><small>${L.walk} min</small></button>`).join('')}</div>
+ <h3 class="sec">Which locker?</h3><div class="choice">${LOCKERS.map(L=>`<button class="opt" data-act="draft" data-k="locker" data-v="${L.id}" aria-pressed="${d.locker===L.id}"><span class="lopt"><img class="lthumb" src="./locker-${L.id}.webp" alt=""><span><strong>${esc(L.name)}</strong><br><small>${esc(L.spot)}</small></span></span><small>${L.walk} min</small></button>`).join('')}</div>
  <h3 class="sec">Ordering on</h3><div class="chips">${PLATFORMS.map(p=>`<button class="chip" data-act="draft" data-k="platform" data-v="${p.id}" aria-pressed="${d.platform===p.id}">${esc(p.name)}</button>`).join('')}</div>
  <h3 class="sec">Bay size</h3><div class="seg">${Object.entries(SIZES).map(([k,[n,s]])=>`<button class="opt" data-act="draft" data-k="size" data-v="${k}" aria-pressed="${d.size===k}"><strong>${n}</strong><small>${s}</small></button>`).join('')}</div>
  <h3 class="sec">Keep it</h3><div class="seg">${temps}</div>
@@ -529,7 +529,7 @@ function sOrder(){const o=ord(S.cur);if(!o){S.sv='home';return sHome()}const L=l
  if(o.status==='awaiting'){const note=noteText(o,S.noteKind);
   return `${back()}${hero([F('hangry','Waiting on your food…','Copy the note into '+P.name+', then sit tight.'),F('grad','Note pasted?','We\'ll ping you the second it lands.')])}<span class="muted small">${o.id} · ${esc(P.name)} · ${SIZES[o.size][0]} ${o.temp.toLowerCase()} bay</span>
   ${stepsFor(o)}
-  <div class="card" style="text-align:center"><img src="img/locker-${L.id}.webp" alt="${esc(L.name)} locker" style="width:100%;height:120px;object-fit:cover;object-position:center 40%;border-radius:12px;margin-bottom:10px;display:block"><span class="muted small">Courier code</span><div class="codebig">${fmtCode(o.cc)}</div>
+  <div class="card" style="text-align:center"><img src="./locker-${L.id}.webp" alt="${esc(L.name)} locker" style="width:100%;height:120px;object-fit:cover;object-position:center 40%;border-radius:12px;margin-bottom:10px;display:block"><span class="muted small">Courier code</span><div class="codebig">${fmtCode(o.cc)}</div>
   <a class="w3w" href="https://what3words.com/${L.w3w}" target="_blank" rel="noopener"><b>///</b>${L.w3w}</a><span class="muted small">${esc(L.name)} · ${esc(L.spot)}</span></div>
   <div class="toggle" role="group" aria-label="Note length"><button data-act="nk" data-v="full" aria-pressed="${S.noteKind==='full'}">Full note</button><button data-act="nk" data-v="short" aria-pressed="${S.noteKind==='short'}">Short note</button></div>
   <div class="notewrap"><pre id="notetext">${esc(note)}</pre></div>
@@ -566,7 +566,7 @@ function renderCourier(){const aw=S.orders.filter(o=>o.status==='awaiting');cons
  let sel=ord(S.courierSel);if(!sel||sel.status!=='awaiting')sel=aw[0];
  let h=`${hero([F('riding','Heading to campus','Follow the note to the locker, not the halls.'),F('courier','In and out in 60 seconds','Type the code. Door pops. Done.')])}<div class="apphead"><div><span class="muted small">Online · ${aw.length} drop${aw.length===1?'':'s'} with Foodbx codes</span><h2>Deliveries</h2></div><span class="avatar" style="background:var(--navy);color:#fff">R</span></div>`;
  if(aw.length>1)h+=`<div class="chips" style="margin-bottom:12px">${aw.map(o=>`<button class="chip" data-act="csel" data-id="${o.id}" aria-pressed="${o===sel}">${o.id}</button>`).join('')}</div>`;
- if(sel){const L=lk(sel.locker);h+=`<div class="card"><span class="muted small">Pick up</span><strong style="display:block;font-size:17px">${esc(sel.resto)}</strong><hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><span class="muted small">Drop off</span><span class="lopt" style="margin-top:6px"><img class="lthumb" src="img/locker-${L.id}.webp" alt="${esc(L.name)} locker"><span><strong style="display:block;font-size:17px">${esc(L.name)} Foodbx locker</strong><span class="muted small">${esc(L.spot)}</span></span></span></div>
+ if(sel){const L=lk(sel.locker);h+=`<div class="card"><span class="muted small">Pick up</span><strong style="display:block;font-size:17px">${esc(sel.resto)}</strong><hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><span class="muted small">Drop off</span><span class="lopt" style="margin-top:6px"><img class="lthumb" src="./locker-${L.id}.webp" alt="${esc(L.name)} locker"><span><strong style="display:block;font-size:17px">${esc(L.name)} Foodbx locker</strong><span class="muted small">${esc(L.spot)}</span></span></span></div>
   <h3 class="sec">Customer note</h3><div class="notewrap" style="border-left:4px solid var(--orange)"><pre>${esc(sel.note)}</pre></div>
   <div style="display:grid;gap:8px;margin-top:14px"><a class="cta line" style="text-decoration:none;color:#E11F26" href="https://what3words.com/${L.w3w}" target="_blank" rel="noopener">Open ///${L.w3w}</a><a class="cta" style="text-decoration:none" href="#locker" data-act="tokiosk" data-l="${sel.locker}" data-mode="courier">I'm at the locker</a></div>`}
  else h+=`<div class="empty"><h3>No Foodbx drops waiting</h3><p>Create a code in the student app, and it appears here as the rider would see it.</p><a class="cta" style="text-decoration:none" href="#student">Go to student app</a></div>`;
@@ -579,7 +579,7 @@ function face(m){return `<svg viewBox="0 0 24 24">${FACE[0]}<path d="${m}" fill=
 function kpad(n){const e=K.entry;return `<div class="kdisp" aria-label="Code entered">${Array.from({length:n},(_,i)=>`<span class="${i===e.length?'f':''}">${e[i]||''}</span>`).join('')}</div>
  <div class="kpad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-act="kd" data-v="${d}">${d}</button>`).join('')}<button data-act="kdel" aria-label="Delete">⌫</button><button data-act="kd" data-v="0">0</button><button class="ok" data-act="kok" aria-label="Enter">✓</button></div><div class="kmsg">${esc(K.msg)}</div>`}
 function renderKiosk(){const L=lk(S.kl);$('#ktitle').textContent=L.name+' locker';
- $('#lockpick').innerHTML=LOCKERS.map(x=>`<button class="chip" style="display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px" data-act="kl" data-v="${x.id}" aria-pressed="${x.id===S.kl}"><img src="img/locker-${x.id}.webp" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover">${esc(x.name)}</button>`).join('');
+ $('#lockpick').innerHTML=LOCKERS.map(x=>`<button class="chip" style="display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px" data-act="kl" data-v="${x.id}" aria-pressed="${x.id===S.kl}"><img src="./locker-${x.id}.webp" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover">${esc(x.name)}</button>`).join('');
  let b='';
  if(K.mode==='idle')b=`${adHTML('kiosk-main',K.adI,'kad')}<div class="kbtns"><button class="kbtn" data-act="km" data-v="collect">Collecting food<small>Scan QR or type PIN</small></button><button class="kbtn alt" data-act="km" data-v="courier">Courier drop-off<small>Enter your 6-digit code</small></button></div>`;
  else if(K.mode==='courier')b=`<button class="kback" data-act="km" data-v="idle">‹ Back</button><h3 class="ktitle">Courier drop-off</h3><p style="margin:0;color:#C9CFDC">Type the code from the customer's note.</p>${kpad(6)}`;
