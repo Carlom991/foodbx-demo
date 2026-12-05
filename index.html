@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Foodbx app</title>
+<title>Foodbx: campus food lockers for students</title>
+<meta name="description" content="Order on Deliveroo, Uber Eats or Just Eat. Collect from a Foodbx locker on campus. From hangry to happy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -40,17 +41,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .reset{background:none;border:1px solid #3a4a72;color:#DCE2EE;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
 @media(max-width:600px){.top{gap:8px;padding:8px 10px}.top img{height:26px}.tabs{order:3;flex-basis:100%}.tabs a{padding:8px 13px}.reset{margin-left:auto}}
 </style>
-<header class="top">
-  <img alt="foodbx" src="data:image/png;base64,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">
-  <nav class="tabs" aria-label="Roles">
-    <a href="#student">Student app</a>
-    <a href="#courier">Courier</a>
-    <a href="#locker">Locker kiosk</a>
-    <a href="#ops">Campus ops</a>
-  </nav>
-  <button class="reset" data-act="reset">Reset demo</button>
-</header>
-
 <style>
 .stage{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:clamp(18px,3vw,40px) max(4vw,16px);max-width:1280px;margin:0 auto;align-items:start}
 .guide{padding-top:8px;max-width:520px}
@@ -69,9 +59,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .note-box{margin-top:26px;padding:14px 16px;border-left:4px solid var(--sun);background:var(--card);border-radius:0 12px 12px 0;font-size:14px;color:var(--soft)}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.guide{order:-1;max-width:none}.guide h1{font-size:32px}.guide .steps,.guide .note-box{display:none}}
 @media(max-width:600px){.stage{padding:0}.guide{padding:18px 16px 6px}.guide>p{margin-bottom:10px;font-size:15px}.guide .btnrow{display:none}}
-</style>
-
-<style>
+</style><style>
 .phone{width:390px;max-width:100%;height:800px;border-radius:46px;background:#0a1122;padding:12px;box-shadow:0 30px 60px -20px rgba(20,33,61,.45),inset 0 0 0 2px #2a3658;position:relative}
 .screen{height:100%;border-radius:36px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;position:relative}
 .sbar{display:flex;justify-content:space-between;padding:12px 26px 4px;font-size:13px;font-weight:700}
@@ -117,9 +105,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .seg .opt{flex-direction:column;align-items:flex-start;gap:2px;padding:10px}
 .seg .opt:disabled{opacity:.4}
-</style>
-
-<style>
+</style><style>
 .codebig{font-family:"Bricolage Grotesque";font-size:46px;font-weight:800;letter-spacing:.06em;text-align:center;margin:6px 0 2px;font-variant-numeric:tabular-nums}
 .w3w{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:700;color:#E11F26;text-decoration:none;font-size:16px}
 .w3w b{color:#E11F26}
@@ -172,9 +158,7 @@ details.faq{border-bottom:1px solid var(--line);padding:12px 0}details.faq summa
 .gimg.photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px}
 @media(max-width:900px){.gimg{display:none}}
 .linkbtn{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:14px;padding:10px;min-height:44px}
-</style>
-
-<style>
+</style><style>
 .ad{position:relative;border-radius:20px;overflow:hidden;padding:14px 10px 14px 16px;text-align:left;border:0;width:100%;margin-top:18px;isolation:isolate;container-type:inline-size;display:block;transition:transform .2s}
 .ad:hover{transform:translateY(-2px)}
 .ad{min-height:210px;background:var(--shade)}
@@ -219,52 +203,7 @@ details.faq{border-bottom:1px solid var(--line);padding:12px 0}details.faq summa
 .toast.show{transform:translate(-50%,0)}
 .toast b{color:var(--sun)}
 @media(max-width:600px){.toast{top:auto;bottom:16px;transform:translate(-50%,160%)}.toast.show{transform:translate(-50%,0)}}
-</style>
-
-<main>
-<section id="v-student" class="stage" hidden>
-  <div class="phone"><div class="screen">
-    <div class="sbar"><span id="clock">19:00</span><span>5G ▮▮▮</span></div>
-    <div class="view" id="sview"></div>
-    <nav class="bnav" id="snav"></nav>
-  </div></div>
-  <aside class="guide">
-    <span class="hand">no new app needed for ordering!</span>
-    <h1>Order anywhere. Collect from the locker.</h1>
-    <p>Students order in the apps they already use. Foodbx gives them a one-time courier code and a what3words pin to paste into the delivery notes, then a QR to open their door.</p>
-    <ol class="steps">
-      <li><b class="n">1</b><div><strong>Get a locker code</strong><span>Pick a locker, the food app, bay size and temperature.</span></div></li>
-      <li><b class="n">2</b><div><strong>Paste it into the order notes</strong><span>One tap copies the code, the what3words link and the instructions for the rider.</span></div></li>
-      <li><b class="n">3</b><div><strong>The courier drops at the locker</strong><span>They type the code on the screen, a door opens, they leave. Nobody enters the building.</span></div></li>
-      <li><b class="n">4</b><div><strong>Scan your QR, grab and go</strong><span>15 minutes to collect, +15 for £0.50 if the lecture overruns. Then rate it.</span></div></li>
-    </ol>
-    <img class="gimg cut" src="./highfive.webp" alt="Two students high-fiving, takeaway bags in hand">
-    <div class="btnrow"><a class="go" href="#courier">Next: the courier's view</a></div>
-    <div class="note-box">Campus, lockers, what3words addresses, advertisers and figures in this prototype are sample data. Replace the locker list with your real sites and their real what3words squares before launch.</div>
-  </aside>
-</section>
-
-<section id="v-courier" class="stage" hidden>
-  <div class="phone"><div class="screen">
-    <div class="sbar"><span>Rider app</span><span>illustration</span></div>
-    <div class="view" id="cview"></div>
-  </div></div>
-  <aside class="guide">
-    <span class="hand">in and out in 60 seconds</span>
-    <h1>What the rider sees, and does</h1>
-    <p>The rider gets the student's note inside their usual delivery app. No Foodbx app, no account, no integration needed in the free phase.</p>
-    <ol class="steps">
-      <li><b class="n">1</b><div><strong>Read the note</strong><span>Clear words: don't enter the building, here's the locker.</span></div></li>
-      <li><b class="n">2</b><div><strong>Follow the what3words pin</strong><span>A 3 m square straight to the locker face, not a building reception.</span></div></li>
-      <li><b class="n">3</b><div><strong>Type the code on the locker</strong><span>The right door pops for the right size and temperature.</span></div></li>
-      <li><b class="n">4</b><div><strong>Rate the drop</strong><span>Rider feedback flags hard-to-find sites and faulty doors to ops.</span></div></li>
-    </ol>
-    <img class="gimg photo" src="./campus.webp" alt="A courier dropping food at a Foodbx locker on campus">
-    <div class="btnrow"><a class="go" href="#locker">Open the locker screen</a><a class="go ghost" href="#student">Back to student</a></div>
-  </aside>
-</section>
-
-<style>
+</style><style>
 .kwrap{padding:clamp(18px,3vw,36px) max(4vw,16px);max-width:1280px;margin:0 auto}
 .khead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .khead h1{font-size:clamp(30px,4vw,44px)}
@@ -302,8 +241,7 @@ details.faq{border-bottom:1px solid var(--line);padding:12px 0}details.faq summa
 .smiles button{flex:1;border:0;border-radius:16px;background:#22325a;color:#fff;min-height:86px;font-weight:700;display:grid;justify-items:center;gap:6px}
 .smiles svg{width:36px;height:36px}
 .lockpick{display:flex;gap:8px;flex-wrap:wrap}
-</style>
-<style>
+</style><style>
 .cab{background:#0d1830;border-radius:22px;padding:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .col{display:grid;grid-template-rows:repeat(6,48px);gap:6px}
 .door{border-radius:8px;background:linear-gradient(160deg,#E9ECF3,#C9CFDC);position:relative;border:0;padding:6px;text-align:left;font-size:12px;font-weight:800;color:var(--navy);transform-origin:left center;transition:transform .7s cubic-bezier(.3,.8,.3,1),box-shadow .3s;overflow:hidden}
@@ -321,29 +259,7 @@ details.faq{border-bottom:1px solid var(--line);padding:12px 0}details.faq summa
 .sidescreen{background:#000;border-radius:14px;padding:6px;min-height:200px}
 .sidescreen .ad{margin:0;height:100%;padding:10px;border-radius:10px;display:grid;align-items:center}
 
-</style>
-<section id="v-locker" hidden>
-  <div class="kwrap">
-    <div class="khead">
-      <div><span class="hand">duty of care, sorted</span><h1 id="ktitle">Library Hub locker</h1></div>
-      <div class="lockpick" id="lockpick" role="group" aria-label="Choose locker"></div>
-    </div>
-    <div class="kgrid">
-      <div class="kiosk"><div class="kscreen" id="kscreen"></div></div>
-      <div>
-        <div class="cab" id="cab"></div>
-        <div class="legend"><span><i style="background:#C9CFDC"></i>Free</span><span><i style="background:#4A5160"></i>In use</span><span><i style="background:#FF8000"></i>Your demo orders</span><span><i class="t-Chilled"></i>Chilled</span><span><i class="t-Heated"></i>Heated</span><span><i class="t-Ambient"></i>Ambient</span></div>
-        <div class="side">
-          <div class="card small"><strong>On the hardware</strong><p class="muted" style="margin:6px 0 0">The main screen and the side screen both run the retail media loop between drops. Keys 0–9, Backspace and Enter work on the keypad here.</p></div>
-          <div class="sidescreen" id="sidescreen" aria-label="Side screen"></div>
-        </div>
-        <img class="gimg photo" style="margin-top:14px;aspect-ratio:4/3;object-position:center 30%" src="./atlocker.webp" alt="Students collecting food from a Foodbx locker">
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
+</style><style>
 .ops{padding:clamp(18px,3vw,36px) max(4vw,16px) 48px;max-width:1280px;margin:0 auto}
 .ops h1{font-size:clamp(30px,4vw,46px);max-width:900px}
 .opshead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;margin-bottom:20px}
@@ -378,8 +294,285 @@ table.log tr.seed td{color:var(--soft)}
 .seg2{display:inline-flex;background:var(--field);border-radius:12px;padding:4px}.seg2 button{border:0;background:none;padding:8px 14px;border-radius:9px;font-weight:700;min-height:40px;color:var(--soft)}.seg2 button[aria-pressed=true]{background:var(--card);color:var(--ink)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.hbar{grid-template-columns:90px minmax(0,1fr) 44px}}
 </style>
-<section id="v-ops" hidden><div class="ops" id="ops"></div></section>
-</main>
+<style>
+.nav{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;display:flex;align-items:center;gap:20px;padding:10px max(4vw,16px)}
+.nav img{height:32px;display:block}
+.nav .links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav .links a{color:#DCE2EE;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;min-height:44px;display:flex;align-items:center}
+.nav .links a:hover{background:#22325a;color:#fff}
+.getapp{background:var(--orange);color:#fff;text-decoration:none;border-radius:999px;padding:11px 18px;font-weight:700;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+@media(max-width:860px){.nav .links{display:none}.nav .getapp{margin-left:auto}}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.kick{font-family:Caveat,cursive;font-size:28px;color:var(--orange);line-height:1;display:block;margin-bottom:8px}
+.h2{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.01em;margin-bottom:16px}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:620px;margin:0 0 28px}
+.stores{display:flex;gap:12px;flex-wrap:wrap}
+.store{display:flex;align-items:center;gap:12px;background:#000;color:#fff;border-radius:14px;padding:10px 18px 10px 14px;text-decoration:none;min-height:56px;border:1.5px solid rgba(255,255,255,.35);position:relative;transition:transform .2s}
+.store:hover{transform:translateY(-2px)}
+.store svg{width:26px;height:26px;flex:none}
+.store small{display:block;font-size:11px;opacity:.8;line-height:1.1}.store b{display:block;font-size:19px;line-height:1.1;font-family:"Bricolage Grotesque"}
+.store .soon{position:absolute;top:-10px;right:-8px;background:var(--sun);color:var(--navy);font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;transform:rotate(6deg)}
+</style>
+<nav class="nav" aria-label="Main">
+  <img alt="foodbx" src="data:image/png;base64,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">
+  <div class="links"><a href="#how">How it works</a><a href="#try">Try it</a><a href="#lockers">Lockers</a><a href="#deals">Deals</a><a href="#faq">FAQ</a></div>
+  <a class="getapp" href="#download">Get the app</a>
+</nav>
+
+<style>
+.herob{background:var(--navy);color:#fff;overflow:hidden;position:relative}
+.herog{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(78vh,720px)}
+.herob h1{font-size:clamp(46px,7.4vw,96px);line-height:.95;letter-spacing:-.02em;margin:0 0 18px}
+.herob h1 em{font-style:normal;color:var(--orange)}
+.herob .lede{color:#C9CFDC}
+.works{margin-top:22px;font-size:14px;color:#9aa6c4}
+.stage2{position:relative;height:min(70vh,620px);min-height:460px}
+.stage2 .disc{position:absolute;left:50%;top:52%;width:min(92%,520px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffa64d,var(--orange) 60%,#d96a00)}
+.stage2 .ring{position:absolute;left:50%;top:52%;width:min(108%,620px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed rgba(255,210,63,.45);animation:spin 40s linear infinite}
+.mface{position:absolute;left:50%;bottom:0;height:96%;transform:translateX(-50%) translateY(12px) scale(.97);opacity:0;transition:opacity .45s ease,transform .55s cubic-bezier(.2,.9,.3,1.25);filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
+.mface.on{opacity:1;transform:translateX(-50%)}
+.bubble{position:absolute;left:4%;top:12%;background:#fff;color:var(--navy);border-radius:22px 22px 22px 6px;padding:12px 18px;font:800 clamp(18px,2.2vw,26px)/1.1 "Bricolage Grotesque";box-shadow:0 14px 30px rgba(0,0,0,.3);transform:rotate(-4deg);z-index:3;transition:transform .3s}
+.bubble.pop{animation:pop2 .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop2{0%{transform:rotate(-4deg) scale(.6)}100%{transform:rotate(-4deg) scale(1)}}
+.notif{position:absolute;right:0;bottom:16%;background:rgba(255,255,255,.96);color:var(--navy);border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 16px 30px rgba(0,0,0,.3);z-index:3;max-width:250px;animation:bob 3.4s ease-in-out infinite}
+.notif .ic{width:38px;height:38px;border-radius:10px;background:var(--navy);display:grid;place-items:center;flex:none}
+.notif .ic img{width:30px}
+.notif small{display:block;color:#4A5160;font-size:12px}.notif b{font-size:15px}
+.moodchips{position:absolute;left:0;bottom:4%;display:flex;gap:6px;z-index:3}
+.moodchips button{border:0;border-radius:999px;padding:8px 12px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:13px;min-height:36px}
+.moodchips button[aria-pressed=true]{background:var(--sun);color:var(--navy)}
+@media(max-width:860px){.herog{grid-template-columns:1fr}.stage2{height:480px;min-height:0}.notif{right:2%}}
+.marq{background:var(--orange);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font:800 clamp(20px,2.4vw,30px)/1 "Bricolage Grotesque"}
+.marq div{display:inline-flex;gap:40px;padding-right:40px;animation:marq 26s linear infinite}
+.marq span{display:inline-flex;gap:40px;align-items:center}.marq i{width:12px;height:12px;border-radius:50%;background:var(--sun);display:inline-block}
+@keyframes marq{to{transform:translateX(-50%)}}
+</style>
+<section class="herob band" id="top">
+  <div class="wrap herog">
+    <div>
+      <span class="kick">no more cold chips</span>
+      <h1>From hangry to <em>happy.</em></h1>
+      <p class="lede">Order on Deliveroo, Uber Eats or Just Eat like you always do. Your rider drops it in a Foodbx locker on campus. You scan, grab and go.</p>
+      <div class="stores" data-stores></div>
+      <p class="works">No missed drops. No rider lost in your halls. No stranger at your door.</p>
+    </div>
+    <div class="stage2" id="heroStage" aria-live="polite">
+      <div class="ring"></div><div class="disc"></div>
+      <img class="mface on" src="./m-hangry.webp" alt="Student looking hangry, holding her phone">
+      <img class="mface" src="./m-scheme.webp" alt="Student typing a locker code into her food order">
+      <img class="mface" src="./m-excited.webp" alt="Student cheering as her food arrives">
+      <img class="mface" src="./m-eating.webp" alt="Student happily eating a burger">
+      <div class="bubble" id="heroBubble">Starving.</div>
+      <div class="notif"><span class="ic"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVkAAACPCAYAAABQ4qhdAAAZlElEQVR42u2dd5RURdbAfzOKApIVRFBRERHFLALmgApmP8Usa8CwZlRU1jWuit+KhDWDCSMKmBVzQAUTsmJCQAQVUFFyUFLtH7fmODbTM939qt6rfn1/5/RxmZ2p9+571beqbiwzxpAyGgAtgOb20wSoCzQEagN/AAuAFcB84HvgJ2Au8DOwHEVRFEesmQIZNgWOBXoA7RyMtxwYBdwFjAaW6DRRFKVQyop0J1sHOB+4Amjs+VqPA4OAD3W6KIqSdiXbHBgKHJDAtWcCFwAjddooipIr5UVyn/WBIcCshBQsiJ13BGLDPVCnjqIoaVGyZyGOqp6B3M9GwMvAw3ZnrSiKUpRKdiNgHHB3oPd3kt1ZD9RppGRhA8Rv8BmwDJgBPAF0QyJdCmEL4CZgIrASmAYMBnYvopMpapNNnouAAUX0HF8FLrQTX1GaIs7S46v5nWV2oR6eh3K9Hdi/mt+ZbxX4WH0FqmSr43bg3CJ8ltOBfYGpOq1KmubAJMSPkAsDgItr+J2dgE/yuIfeQD99FapkqSJm90WSc2y5oivwik6tkmUa0CrPvznfbi7IEq44G1gnzzG7I45aRZUsIPapV4E9UvJcTwYe0elVctwJ/L3Av10DWFXFz58FDitgvBnAhvpKUMcXsBbwaYoULEjkwYk6vUqKukSLgLkqi+nhsALHawmcqq9FlSzAGNykw4bGI4gTQikNugG1Ip5+Mjk64j0dra9FlewQxKifVkYCHXSalQRtIv59a1Z3lm0TcczNSUd9ElWyBXJtQAkGeKyx8ChSCUxRJVsTmXU42jnIlKynr6Y0lez2QK8S+vLdolNNSej7XaaPofSUbBPgPqTua6lwGhJ4riiKKlnv9AF2LMFnPQhJFVYURZWs16PzpSX6rJtQeAyloihoZ4RcuD4BGT8AvkNay/yI2KhaIbngHfBf9DtzFz8MmKBTT1FUybpmB+C4GBXrYOABcquUdCUSpxiHnfhBStNcoihqLvDMTTFcYzTQFuico4IFKVd4HtJo8UhgTgyLTVedeoqiStYlO3lWLFOBTsBeSAWkQnkG2AS4w/PzuEannqKoknXJfzyO/ZFVsK4aHS60O1ufed+dgPY6/RRFlawLmgG7ehp7GNARKQWHB9vprh6fy8U6/RRFlSyO2rT4YBTVV553wVj81R7QdiGKokrWCUd5GHMJcEJMz+gT/HRqaEP6azcoiipZ/HvSd3A85irEkTaPeIsxP+RhXLXLKooq2UjsglSicklvkmlYeAXSqM4lu3p4PoqilJCSbet4vN+AFxJ6VrNwX02rDbClTkNFUSVbCPVw7zS6jWhxsFEZjttIhgaqZBVFlWyhbOiokHEFs4EnEn5ek5CwMZe00GmoKKpkC6EhbjsCvE8ytthM3iRsk4qiKCWiZBsTrbFcJp8H8sw+QeyzrmiNtghRFFWyBbAZ7hMDQuBHxwq/OdJOWlEUVbJ50cjhWMuRmrChMM3xc6qtU1FRVMlSQKdWV9QCtgvoublU+LXRts2Kokq2QOXhkvUCem5zHS9Ga+lUVBS0M0IelDk2F4BEK4TCHIfJFd8Dy3QqKooq2XwwwBjSWwBlBH/Gt5YBi5A6tGUZp4RV9qMoiipZ53yf4udmqDqMy/DXQjaKoqA2WTyaDBRFUVTJKoqiKKpkFUVRVMkqiqIoqmQVRVFUySqKoqiSVRRFUVTJKoqiqJJVFEVRJasoiqKoklUURVElqyiKokpWURRFUSWrKIqiSlZRFEWVrKIoiqJKVlEURZWsoiiKKllFURRFlayiKIoqWUVRFEWVrKIoCkXeElxRFKUQNgcaAsuA6cCCQHXnpkAze39TgKWqZP086N2AzsC2QHtgXcAA6wG1gMXAXOA3YDLwJfAW8CPwXRHIuBawJ7ALsD2wpZUNoAmwtpVvCTADmAaMBT63n1+KQMb69j1uD7SxMm6CtLVfD1gDmAf8Acy2Mo0FxgNvW/lXBCjXqkpf/AbAPsB2QCs7V1va99vIztX5wCIr67fA18AbwIcxKLo6wH+AnlnkuA64PoBn2ga4134nMpkMXA48XfmHZcYYXzezO/Cuw/F6A/0CMK/sCRwEnAI0jTjeSmA48IT9ss4LYBLVAToBhwM9gMYRx5sPvAQ8aheXJYEsjvvbd3mGXRijsASo6+C+WgHfV/r3aGCPiGPeCxzpQMZlwFP2847jxbMnMCSH3/sIOBmYlNC86QdcksPv3QVcZJ9ZViXbFOgOdAU2tqtdxS9W/oMy+6lYbTLHaOZQwKXA1Cp+Xpbxb1PDzzPt0atyHK8WsIXnl/gx0B94Bvg9xslTyyqcfwJ7e77We8DNwGsVkzBGOgPXAgcEuqP2oWR98Z3dtY2yu99CudzOh1yZY08dE2OW950su9dsPAMcCyzLVLLNgRuB09QSkCjLgAFW4fo8btez77qvo51YPiy08vX3fBStD1xoF5C1A3/vxaRkK3MLcFMBJ7FtgdcLOBG+CRwa46noamuuyJfTgAcqK9l9gBftcVEJhwHANVYpueQK4AbE3kjCdsNbEXvbItyaBPoCFxdRFE2xKtkKBgJ9cjyFrQk8DBwX4ejeOwaZDgGeL/BvZwPNK5RsM2vnaKg6Ldid7QXAPY4mzTBgncBkXAycZI9ZOPAHPAZsVGTvudiVbAXXIWaZ6mgOzHLwnt/3KEcLu2tuG2GMHhUr/FBVsITu4b8b+ALxehdCXcTr+XyAChZ7T08Dr0Sw5deyf/9uESrYNHENEj1T3Vzd0sF13kAiI3wuFm0jjnFFOeLM6arzoijYGnE4dCd/h89s4IgikPEA4GegI/nb9xYH7NQqNVrauZot7Gp9B9dYG4nM8cGJVB1Oli9blQNn6nwoOp5EwkRq5/C7VwJjEnBsReUDK2MuXA98ZneySlhcZU8oG7O6Ld7Vonyt43veFHgEh3Gf/6fzoCg5G7ifmr2+NxS5jENr+J2h9oushMsRVtE2qfSzuY7NE10cjucyvv/dcqu1leLkeGBClv/vFeDSFMjYA3i2il3qmohzq0eK3ue6NcR2FzM7Illya9l/fwYsdzj+o0hIYlSeQEwdruhbjmTkKMXLNohDrDIjU2abPMzuWCsnitxpF5k08T5iW65gg5TJtwXwExK7PBsY5HDsZnbeR6ErcIxjmd8rd3BjCkE4xEbb/3076TQBHQ8Mtoq2P5IOmzbqACOAdvYk0iaFMjZG6nfUBe5DnJU4tM9eQOHhYKMcy3oCsLDMGLMzks6pFD9LSyCZZIbj45ySDF8jESTn2qQRVyxBUsM/zjP07znHUVavAkcBi8qBT+wFlHTshCiB0CCl+Glnd7I3O9Y/dZFssNrkFw/rUsHOBXpVZDBWZHx1QCrcKIqixMkpiGNzpuNNQq5pt3shFfBccgxSXY/MKlzHI95aRVEUYkwZ3w5Js33L8dj71KBA6yM1gVs7vOYIMpKFMqtwdbKrSjN994qixMTrSH3fXOu1kmcVtmyFh14Cujm81g+snnSxWnWiDxCbV1fgQaTSN1Vkaqwke0WluFiZ5T5WVnN/iqKERxfgYCSue5SHOrBVcZZjBQtS6H41fHZG6GZXChxmdeTafqIMyQK6LoEJMxPp9zMFqZPaEtiZdCV9zEDak0xCSjBuCuxEuoqyLEHqo05D2s5sjFRlqpOyaJR5djO1DAkZa0oyKdiL7Qm6NtKqySX/QmrCVtAeaY2E4+zEe+Lu8eW66n0+PZTWi1HB/mFX4PeQpIAVNQRj740Y+zsX0ZfxZ6RO6OdINAo1VFfaFwnN2arIlM4QJG58PNmLpTewyuhA4HRgsyKT8RakEttEJCEg2/enFdK25myit64hxypslyF1CA6NUMOVLPUTPkecUfWRGGSXDK62DKkxxteni3HLP/K49nnGPyuNMUdEeD5tjDFjTdjMM8YcHEHGzsaYL034XB1Bxr2NMVMCl2+lMeacCDIeYoyZEdO91rbX7O943K+MMQ2MMUMcjzvdGFOnuudXTvqoB9zm2RZ8GtJRIEqB6cl2N3sEYaY2n4DU6nwxwhhjkWy0gwi360SDiF1Q30ZaWO/i4Zjrgr52l3hnhDFesGavLtYc5nunjX0nY3AblzsfN+ULM+2wS6mhClfauMLj2LOQJm4POBzzWWBDYFwgz2+mPQ4/7nDMUdamGUos9h9WYVzssK3Px9bW901ANuV9gX/grinnG4iDarLH+z7S/neeNcP9EbCu6QP8lxxKHaaNUz2NOwHYHulB75pFdif0ZMLP7lVrU53iYewfEGfoCySfzrmVVRiu+cnumPokLONn+Ik7xSqVLXBYb5XVM/pOqXQS6heonnkz13tLm5LtiniA8RRm8ovnhoLHJqhoJyG51gs9XmMO4tT4NCEZp9qTyFSP1zBIqmhSymG03Qws9Hydk4GXPY19cKX//U/c9H1zyXwr/4pSVLK+qk+1IbsnFg9phh8nYCLo5rhbbHXsbxVu3PTEbbFoasiHf4tkqpXFRTeiN0PMpmSbZbTWXkU49MrHNp02JbuXJ4UwhXhjF0+MYSdSmfM87+6q2tHuRvw58nEqvUVI+NMvxHuSm0n8xbjxUOjooIyCK1sHomOeIk+fTJqU7M6Ircj1A309AVkmAzfGOGmeTkDGifZYHZeMQ0nGBDMopmvdivv4T3K0Q1/oYdz2VcyX80g+/bd7IT2+0sKeHsa8lmSbJcaxK7kpQRn/P6br9CbZ4P/v8J8tNSxBGR9BCnG7ZFdWbzl0F1KAJSnOKMRskSYlu73j8frhPvUuH75D+hbhOcMpydCxefjPzHuAeE0hmSznrymdPhhJzZl4eDb/3OJ4zM2ATVjdOdybeE0wFRyKpFhTykrWderfhwHIdDsS7+jzy5k09+C3oM+AAGR8FPdp5pmLZdK86/jktT6S2pvJNE/mCWpIm30hSkvwNFC/ilUvCl8htQiS5nsPxzAqRRS8EoCMc8leKQkHtu3pAchogDs8jf0tUj0vaaZ6iIFumuXnw2JcWKYS0T+SFiXbCredPScgBv0Q8BWL+HYg8v2O+/J2VMqmWxCInE97jItdEYiMn8Z4Or3ELjB4jvT5m93soDtZt+XZQmosOdrTuI8HJKOv3fpXAcnoy2b6YUAyflRTHn8Bm6dsLETspD4Z5OJEmxYluw6wNm5rFITCFx6PmaEwC3EQuWYKYdVunZVyJTsDcWa6ogE1p0hf5PGk5yQ9Oi1Kdg3H4y0MSLbFRTZuoSaDRZ4UW0gs8OTZD2khcengWzPH3aaPk9DFrgZKi5JthNuQm5BK1i3ETyroXMJaSOZ4UGiLA5un04tEcUdRsosc72RrUrQH4icb7AZVsnjrLVbuuWNEvpR5ek9rpFzGNey4IeFjXqWxkl6u3+t2uO2gUJmDcFQ2NS0vaI7jL2eTgGRraD+uaUxYNvUmHsasH9g89dHnrUFA8tVxfD/zqD5y4n5WzwpzydU4aBOVFiVb5qGmJQF1esBT2Fso1PW0kNQNSMZypMarazYISMaWjpVsdd/r/kCnGBaNgUQ0R6ZFyf6GW9vUBilOF65g64Bk3BB/JSpDYX1PnW47BCTjRo4Xy5+qKbHYKyaZdgHOUSUrtV5dOnJ2Ihy7bFdP4x5OWBXUfNAxoDnua9e1T0DvcVv8mwGbIN1n4+RGYD+1ybqNz+uE+7KJhbIH/gpn1yMMc8gB+Otm0SiQ93i+x51WCLbnWlEUEdlbFpHhOLwPB3ZSCsvYa1zKSnYJ8DNunUK7BCDX3h52B1TRtC5JtvT4rDcOZKdX3+N9tEA6C4fwHnfHbVjftIyfHYd0d07qHb5e6uEfX3vYeSS9Qzja8/jXEEbrcZ9cFYCMvss5HkMYrZ/qOy5gVDmueBPg4YRl3BHpOVaySvYDDw903wTl6Yz0NvJJa6QhXFK0w78DYzuknU9SNAXO9HyNfYm3txdVOLxcF0b/Bvi1kinizUD0zL8Qx1tJKtnXPWT4JNk14ET8eKOr2rHXIt2dEQYn+B4vQ2J243iPjRKcq+t4LKhzH35ijIlQCL5xKSrZXymwcnk1bIWjrA/y79Z5bkzX6hBjOExlTsV/FSUqxcvel4CM3YFLYzz59ExIxr74qegF0tcrydMWWcLx7iTHCKS0peS94GHMvsDpMR+hn0tgR3lIzIvI/THLeBoOi36QW3bXIOLvJ7Z3jNfbAOlFh4fWS6PsJue6QHXNceRoBkqbkr3X47hdiMeDOT6h9/I84iEmhuSKpxOaH7cST0RFbaR6fxJJLW+xeqdXHzSxcxVPpj+QxokhpbhTRdbZNqWmZKdUOma45jXgLI/3vgkShrY2yUZo7IffI+07JGcDBmkPfqzH8VsgTpskQwA/x2/o2jZIDOv6nsa/Del8sKfjWrdtHJ9210aK39cqtQo+/TyOfTdwtodx97NHpDqE4UDs7mHcbsAYwihoMszuQvCQ/DADic9NmjeRRpx4cHJNwF9diC+Rnmj9PIQrTrFH/CWO09MvKzUl+zQw3+P4d9kJ3A43drvHCw1y9siTdsfpIve/jX0nLwUmYy/7hXaRPdTePq/XApPxXLuwdcSNr2AM8Ijne+4DPON4zIf40/E5CyljiOPasyeVkpJdAVzu+Rr7IP2jHqMwu1sj4HqkE+ZxgT7HPYFJSMvuQkKDmtud1CSSy9Ihh+iRMcBECquf0MJ+eT93fLTFsYnmA7sItC9QuT5m57vvdNZxSFJDa9x2fM50XL+D+ySVoWSxH5cZY/CYN+5yZb+S3ONWy5EKPk1jmsgzgeH2GPpJlhqYG1tTw24BfyGpoTXyU1bGcdXsWnsgoVnbUZxFol9AojvetQsEGY7JnZBMvK6OlUGcMj6BtIN/q4pOrPWBXe3CeCjxlv28H/cJOK2q6Tb7KlLDA4cJFFuWipIF8SI/leBk/hmJo1uX9PIz4klviKKEx6E1OLoaA5Mdf0cHkhF3nubWFc/bXRcJBiyvm/JJvL4qWCVQHsghkmCuB0f2RZk1R9KsZFcg0QCKopQWM8ndLzMCSeJwyc1ISGbqlSyIgbuvzjlFKRkWIvbk2eRXo2QCbgsvXVmhX8tL4KH/EzHwK4qSfu4APib/ho2uE416IpESJaFkV1mBV+n8U5RU8xoSZ0uBpVIvcXw//y4VJQsSfrR7Ccj5MrA05TKWgp19VgnI+DzwrcPx5gMXEL0WwfO4LRJ0VKkoWYCx+OuXFQI3IKmrf0+xjMdb+bqlWMaHkSSHS1Is4yAkGcdlnPHpSFIJDrqRzHZ4X5eVkpIFeI9kux3gsV7DVZUyT85LoYxn82dI3svAGSmUcRx/BuP3R7qkpo3HkDCn9o43GCMdjbUMONDhve1QakoWxAmWph3teaze+uMO/BR5SYqeSHovGeUnj0mRjM8gqb0rMpy2J6VIxpv5sxXQ77grKOM6RXa8w0W8Vikq2Yod7e7A8iKXo4dVqGSJ/9s7Be/qFLJ3NRiOdFgodh4ne53bR+17TsNpq09GIgAOnNq+Sko+iJvi+eNLVckCvI+02/6G4myBvj81d+98Bynw8W0RyviHXSSG5vBl2Aypb1qsi8gJOdhpd0QcuMW6GehdRc3bqBzluGwhGclM5yMlSKMwwKeSXe5BsbhmImIbeq6IJuzH9lj5eh4ydsKt19Q37wIb2kWCHNuVbO+hRJ5PfkD6qw0l9yNsN8Irp1jTe9kuy2bgJyT1FY9pszio4BXVLv6yTyW7CLfhRNM8rliHI3ba+YFP2l72ePQ1+TeZPAyxYYYeL3wMUqXs1zz/bo49cncl/BCoB4G2/LUjay5MAg4gIzc+UAbaE8aEao7690eww16epdqda+6LUEC8DzC73PMq9pWjsZYC/8W/nbYJ0lc9NN5EwnoGRhxnOFIb9i7CLLa+rr3HKLyC1IkdTJg59a0RO3KUDchIpAThIwHK+BFS1rNXjt+5aymsCMvsGGXqXUDa7XhsZwqfSnaOw3zgLzzuZDNX16utQnssgAk7BumntJ/D3dlC4BykzuaIQEwDbZEUxDmOxqxIk6yfg906Dubb3WdL3NlVZyKtspshjrOkmY50PO6Yp338ujx2igsR23QSnUR2Ivf0/JftaWwRAMYYn589jDHLTHS6eL7PbJ9NjTFDjDErTbx8ZIzpEJOMmxtjHjPx84Yxpl1MMtYxxjyUgIwfGWOOjEnGjY0xTyYwV0cZY7o7uP+OxphPslxjgTFmgDFmzYT0QOXP8caYmVnuc4ox5szMv/FZtJtKgcJXRvj70cBeCa/SFdXir8BfWNRnSBzhS8CChGTcy+7kO+DPafdvuxOZl4CM9eyp4DL7Pn0wF8lmeorsFfl9UheJkT4Hf+FNM+wx/0UP9u/1EGd0I2tznYJEx4QUbllmTyXtkHrKi+xJe2Lc7Wcyj72dCzzatrT/DYVaiCf7KCT8ptC2yL8Bb1g76xeByVgPaaPxNySVtdDi47MRD/CddgIuCkjGutY+erI95raL4C94yy4e3yBe81Cob+3TxyLO3c0imP7eQVp1j0toE1C0xKVkAUYhnl/y8CB2Dkz5VDeZW9kvbXP77/Vta+OZ9r8LEO/wVKt8VhTZXGmEhFVtaXcbjazyNcCPiH1/nlWmU5HogFVFKOPmwEb2U7FjKbOL4u9WrolW5vlFWJCnqX2PbRFHb21r110DaSf0u92Nf2V3rAscZmepko2B7khcYJ0afu9aaxBXFEVRJVsA+wFnIrGp69hdwkQkJu3ZItzlKYqiBKVkqWTfbGiPmapYFUVJHf8DUzJ+98gECCoAAAAASUVORK5CYII=" alt=""></span><span><small>FOODBX · now</small><b id="heroNote">Order placed. Hang tight.</b></span></div>
+      <div class="moodchips" role="group" aria-label="Moods"></div>
+    </div>
+  </div>
+</section>
+<div class="marq" aria-label="Works with Deliveroo, Uber Eats, Just Eat, Domino's and Papa John's"><div><span>Deliveroo<i></i>Uber Eats<i></i>Just Eat<i></i>Domino's<i></i>Papa John's<i></i>No new food app<i></i></span><span aria-hidden="true">Deliveroo<i></i>Uber Eats<i></i>Just Eat<i></i>Domino's<i></i>Papa John's<i></i>No new food app<i></i></span></div></div>
+
+<style>
+.pains{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.painpic{position:relative;max-width:360px;justify-self:center;width:100%}
+.painpic::before{content:"";position:absolute;inset:18% 4% 0;border-radius:40px 40px 0 0;background:var(--sun);z-index:-1}
+.painpic img{width:100%;display:block;filter:drop-shadow(0 18px 24px rgba(20,33,61,.25))}
+.painlist{display:grid;gap:12px;margin:6px 0 22px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;transform:rotate(var(--r,0deg));transition:transform .25s}
+.pain:hover{transform:rotate(0) scale(1.02)}
+.pain b.x{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:20px}
+.pain strong{display:block;font-size:18px}.pain span{color:var(--soft);font-size:15px}
+.fix{font:800 clamp(22px,2.6vw,30px)/1.1 "Bricolage Grotesque";color:var(--orange)}
+@media(max-width:860px){.pains{grid-template-columns:1fr}.painpic{max-width:240px}}
+</style>
+<section class="band">
+  <div class="wrap pains">
+    <div class="painpic"><img src="./hangry.webp" alt="Student slumped and hungry, waiting for food"></div>
+    <div>
+      <span class="kick">sound familiar?</span>
+      <h2 class="h2">Campus delivery is a mess.</h2>
+      <div class="painlist">
+        <div class="pain" style="--r:-1deg"><b class="x">✕</b><div><strong>"Which block is flat 4C?"</strong><span>Your rider's circling halls while your chips go soggy.</span></div></div>
+        <div class="pain" style="--r:.8deg"><b class="x">✕</b><div><strong>Buzzer rings. You're in a 9am.</strong><span>Missed drop, refund faff, still hungry.</span></div></div>
+        <div class="pain" style="--r:-.6deg"><b class="x">✕</b><div><strong>A stranger at your door at midnight.</strong><span>Not ideal. Not safe. Not needed.</span></div></div>
+      </div>
+      <p class="fix">Foodbx fixes all three.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.howb{background:var(--card)}
+.scrolly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.stepsx{display:grid;gap:0}
+.stepx{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .4s}
+.stepx.on{opacity:1}
+.stepx .num{width:56px;height:56px;border-radius:18px;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 26px "Bricolage Grotesque";margin-bottom:16px;transform:rotate(-6deg)}
+.stepx.on .num{background:var(--orange)}
+.stepx h3{font-size:clamp(28px,3.4vw,42px);margin-bottom:10px}
+.stepx p{font-size:18px;color:var(--soft);max-width:460px;margin:0}
+.stick{position:sticky;top:90px;height:calc(100vh - 120px);max-height:680px;display:grid;place-items:center}
+.stick .stage2{width:100%;height:100%;min-height:0}
+.stick .disc{background:radial-gradient(circle at 35% 30%,#ffe27a,var(--sun) 60%,#e8b400)}
+.stick .ring{border-color:rgba(255,128,0,.4)}
+.stick .bubble{background:var(--navy);color:#fff}
+@media(max-width:860px){.scrolly{grid-template-columns:1fr}.stick{order:-1;top:64px;height:46vh;z-index:2;background:var(--card)}.stepx{min-height:56vh}.stick .notif{display:none}}
+</style>
+<section class="band howb" id="how">
+  <div class="wrap">
+    <span class="kick">four taps, zero drama</span>
+    <h2 class="h2">Hangry to happy, step by step.</h2>
+    <div class="scrolly">
+      <div class="stepsx">
+        <div class="stepx" data-m="0"><span class="num">1</span><h3>Grab a locker code</h3><p>Open Foodbx, pick your nearest locker and get a one-time courier code with a what3words pin. Takes ten seconds.</p></div>
+        <div class="stepx" data-m="1"><span class="num">2</span><h3>Paste it in your order</h3><p>Order on Deliveroo, Uber Eats or Just Eat as normal. One tap copies the note for your rider: code, pin, done.</p></div>
+        <div class="stepx" data-m="2"><span class="num">3</span><h3>Ping! It's in the box</h3><p>Your rider types the code, a door pops, they're gone in under a minute. You get the ping and a QR to open your door.</p></div>
+        <div class="stepx" data-m="3"><span class="num">4</span><h3>Scan. Grab. Eat.</h3><p>You've got 15 minutes to collect. Lecture overran? Add 15 more for 50p. Then rate it.</p></div>
+      </div>
+      <div class="stick">
+        <div class="stage2" id="howStage">
+          <div class="ring"></div><div class="disc"></div>
+          <img class="mface on" src="./m-hangry.webp" alt=""><img class="mface" src="./m-scheme.webp" alt=""><img class="mface" src="./m-excited.webp" alt=""><img class="mface" src="./m-eating.webp" alt="">
+          <div class="bubble" id="howBubble">Need. Food. Now.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tryb{background:var(--navy);color:#fff}
+.tryb .screen{color:var(--ink)}
+.tryb .lede{color:#C9CFDC}
+.trygrid{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:10px}
+.trysteps{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px;padding:0;list-style:none}
+.trysteps li{background:#22325a;border-radius:999px;padding:9px 16px;font-weight:500;font-size:15px}
+.trysteps b{color:var(--sun);margin-right:6px}
+.tryb .khead h3{font-size:24px;color:#fff}
+.tryb .legend{color:#C9CFDC}
+.tryb .reset{background:none;border:1px solid #3a4a72;color:#DCE2EE;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
+.tryb #lockpick .chip{background:#1b2a50;border-color:#2e3f6e;color:#fff}
+.tryb #lockpick .chip[aria-pressed=true]{background:var(--orange);border-color:var(--orange)}
+@media(max-width:1100px){.trygrid{grid-template-columns:minmax(0,1fr)}.trygrid .phone{justify-self:center}}
+</style>
+<section class="band tryb" id="try">
+  <div class="wrap">
+    <span class="kick">go on, have a play</span>
+    <h2 class="h2">Try Foodbx right here.</h2>
+    <p class="lede">This is the real flow. Be the student on the phone, then be the rider on the locker.</p>
+    <ol class="trysteps"><li><b>1</b>Make a code on the phone</li><li><b>2</b>Tap "Courier drop-off" on the locker and type it in</li><li><b>3</b>Back on the phone, open your order and scan your QR at the locker</li></ol>
+    <div class="trygrid">
+      <div class="phone"><div class="screen">
+        <div class="sbar"><span id="clock">19:00</span><span>5G ▮▮▮</span></div>
+        <div class="view" id="sview"></div>
+        <nav class="bnav" id="snav"></nav>
+      </div></div>
+      <div id="try-locker">
+        <div class="khead"><h3 id="ktitle">Library Hub locker</h3><div class="lockpick" id="lockpick" role="group" aria-label="Choose locker"></div></div>
+        <div class="kiosk"><div class="kscreen" id="kscreen"></div></div>
+        <div class="side" style="grid-template-columns:minmax(0,1fr) 120px">
+          <div><div class="cab" id="cab"></div><div class="legend"><span><i style="background:#C9CFDC"></i>Free</span><span><i style="background:#4A5160"></i>In use</span><span><i style="background:#FF8000"></i>Your food</span></div></div>
+          <div class="sidescreen" id="sidescreen" aria-label="Side screen"></div>
+        </div>
+        <p style="margin-top:14px"><button class="reset" data-act="reset">Reset the demo</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.lcard{background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s}
+.lcard:hover{transform:translateY(-4px) rotate(-.5deg)}
+.lcard img{width:100%;aspect-ratio:4/3.3;object-fit:cover;display:block}
+.lcard div{padding:14px 16px 18px;display:grid;gap:4px}
+.lcard strong{font:800 21px "Bricolage Grotesque"}
+.lcard span{color:var(--soft);font-size:14px}
+.lcard .fr{display:inline-block;margin-top:6px;background:var(--sun);color:var(--navy);font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;justify-self:start}
+@media(max-width:960px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lgrid{grid-template-columns:1fr}}
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.moodt{position:relative;border-radius:26px;padding:16px 14px 0;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.moodt p{margin:0;font:800 20px/1.1 "Bricolage Grotesque";position:relative;z-index:1}
+.moodt img{height:220px;width:auto;align-self:center;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25));transition:transform .3s}
+.moodt:hover img{transform:translateY(-8px) rotate(-2deg)}
+@media(max-width:960px){.moods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="lockers">
+  <div class="wrap">
+    <span class="kick">right where you are</span>
+    <h2 class="h2">Lockers on your campus.</h2>
+    <p class="lede">Every locker is outside, lit up and monitored 24/7. Riders stop at the locker, not your front door. Sample campus shown.</p>
+    <div class="lgrid" id="lgrid"></div>
+    <div class="moods">
+      <div class="moodt" style="background:var(--orange)"><p>Lecture overran? +15 mins for 50p.</p><img src="./cheer.webp" alt="Student cheering with a takeaway bag"></div>
+      <div class="moodt" style="background:var(--navy)"><p>Ping! Door B2 is open.</p><img src="./jump.webp" alt="Student jumping with joy holding a takeaway"></div>
+      <div class="moodt" style="background:var(--chill)"><p>Group order? Large doors fit the lot.</p><img src="./highfive.webp" alt="Two students high-fiving with takeaway bags"></div>
+      <div class="moodt" style="background:#2E8B57"><p>Exam season, fully fuelled.</p><img src="./grad.webp" alt="Graduate celebrating with a takeaway bag"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dealsb{background:var(--card)}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dgrid .ad{margin:0;min-height:240px}
+@media(max-width:760px){.dgrid{grid-template-columns:1fr}}
+.faqg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.faqg details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:10px}
+.faqg summary{font:800 19px "Bricolage Grotesque";cursor:pointer;min-height:28px}
+.faqg details p{margin:10px 0 0;color:var(--soft)}
+.faqg .painpic::before{background:var(--chill)}
+@media(max-width:860px){.faqg{grid-template-columns:1fr}.faqg .painpic{max-width:220px}}
+</style>
+<section class="band dealsb" id="deals">
+  <div class="wrap">
+    <span class="kick">treat yourself</span>
+    <h2 class="h2">Student deals, on the app and the locker.</h2>
+    <p class="lede">Offers from brands near campus, right where you collect. Sample advertisers shown.</p>
+    <div class="dgrid" id="dgrid"></div>
+  </div>
+</section>
+<section class="band" id="faq">
+  <div class="wrap faqg">
+    <div><span class="kick">good questions</span><h2 class="h2">FAQs</h2><div class="painpic"><img src="./m-scheme.webp" alt="Student thinking while typing on her phone"></div></div>
+    <div id="faqlist"></div>
+  </div>
+</section>
+
+<style>
+.dl{background:var(--orange);color:#fff;overflow:hidden}
+.dlg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center}
+.dl .h2{font-size:clamp(40px,6vw,78px)}
+.dl .lede{color:#fff;opacity:.92}
+.dlpic{position:relative;height:440px}
+.dlpic::before{content:"";position:absolute;left:50%;bottom:-40px;width:420px;height:420px;transform:translateX(-50%);border-radius:50%;background:var(--navy)}
+.dlpic img{position:absolute;left:50%;bottom:-10px;height:110%;transform:translateX(-50%);filter:drop-shadow(0 20px 24px rgba(0,0,0,.3))}
+@media(max-width:860px){.dlg{grid-template-columns:1fr}.dlpic{height:340px}}
+.foot{background:var(--navy);color:#C9CFDC;padding:40px max(5vw,16px);font-size:14px}
+.foot .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.foot img{height:28px}.foot a{color:#fff}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+</style>
+<section class="band dl" id="download">
+  <div class="wrap dlg">
+    <div>
+      <span class="kick" style="color:var(--navy)">coming to your phone</span>
+      <h2 class="h2">Get Foodbx.</h2>
+      <p class="lede">Free for students. Launching on campuses in early 2027. Download links go live at launch.</p>
+      <div class="stores" data-stores></div>
+    </div>
+    <div class="dlpic"><img src="./m-excited.webp" alt="Student cheering at her phone"></div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <img alt="foodbx" src="data:image/png;base64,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">
+    <nav><a href="#how">How it works</a><a href="#lockers">Lockers</a><a href="#faq">FAQ</a><span>Universities: hello@foodbx.co.uk</span></nav>
+    <span>© 2026 Foodbx · www.foodbx.co.uk</span>
+  </div>
+</footer>
+
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -546,7 +739,7 @@ function sOrder(){const o=ord(S.cur);if(!o){S.sv='home';return sHome()}const L=l
   <div style="display:grid;gap:8px;margin-top:12px">
    ${o.ext?'<p class="muted small" style="text-align:center;margin:0">Extended by 15 minutes ✓</p>':`<button class="cta navy" data-act="ext" data-id="${o.id}">Running late? +15 min for £0.50</button>`}
    <a class="cta line" style="text-decoration:none" href="https://what3words.com/${L.w3w}" target="_blank" rel="noopener">Directions: ///${L.w3w}</a>
-   <a class="cta line" style="text-decoration:none" href="#locker" data-act="tokiosk" data-l="${o.locker}">At the locker? Open the kiosk</a></div>`}
+   <a class="cta line" style="text-decoration:none" href="#try-locker" data-act="tokiosk" data-l="${o.locker}">At the locker? Open the kiosk</a></div>`}
  if(o.status==='collected'){
   if(!o.fb){const sel=S.fbDraft||{s:0,tags:[]};const tags=['Food hot','Quick','Easy to find','Locker clean','Food cold','Door stuck','Wrong order','Hard to find'];
    return `${back()}${hero([F('highfive','Collected!','How did we do?'),F('cheer','Enjoy it','Your rating goes to the campus team.')])}${stepsFor(o)}<div style="text-align:center"><span class="hand">enjoy!</span><h2 style="font-size:28px">How was it?</h2><p class="muted" style="margin:6px 0 0;font-size:15px">Collected ${fmtT(o.collectedAt)} from door ${o.door}</p></div>
@@ -558,7 +751,8 @@ function sOrder(){const o=ord(S.cur);if(!o){S.sv='home';return sHome()}const L=l
  return `${back('orders')}<div class="empty"><h3>Code cancelled</h3><p>${o.id} can no longer open a door.</p></div>`}
 function sOrders(){const os=S.orders;
  return `<h2 style="font-size:28px;margin:12px 0 14px">Your orders</h2>${hero([F('cheer','Every drop, logged.','Tap an order to see it again.')])}${os.length?`<div class="list">${os.map(o=>`<button class="card ord" data-act="open" data-id="${o.id}"><strong>${esc(lk(o.locker).name)}</strong><span class="badge ${o.status}">${{awaiting:'Waiting',dropped:'Ready',collected:'Collected',cancelled:'Cancelled'}[o.status]}</span><span class="muted small">${o.id} · ${esc(plat(o.platform).name)} · ${fmtT(o.createdAt)}</span><span class="small" style="color:var(--orange)">${o.fb?'★'.repeat(o.fb.s):''}</span></button>`).join('')}</div>`:`<div class="empty"><h3>No orders yet</h3><p>Make your first locker code and it'll show up here.</p><button class="cta" data-act="sv" data-v="new">Get a locker code</button></div>`}`}
-function sHelp(){const f=[['Do I need a different food app?','No. Order in Deliveroo, Uber Eats, Just Eat or any app with a notes box. Foodbx just gives you the code to paste in.'],['What if my courier ignores the note?','Most riders follow it, and the address is set to the locker. If they call, tell them the code and point them to the what3words pin.'],['How long is my food kept?','15 minutes from the drop. Add 15 more for £0.50. After that, the campus team is alerted and the food is kept safe.'],['Will my food still be hot?','We ping you the second your food lands in the locker. Collect within 15 minutes and it\'s at its best.'],['Who can open my door?','Only someone with your QR or PIN. Every drop and collection is time-stamped for campus security.'],['What data do you keep?','An order reference and anonymous codes. We never see what you ordered.']];
+const FAQ=[['Do I need a different food app?','No. Order in Deliveroo, Uber Eats, Just Eat or any app with a notes box. Foodbx just gives you the code to paste in.'],['What if my courier ignores the note?','Most riders follow it, and the address is set to the locker. If they call, tell them the code and point them to the what3words pin.'],['How long is my food kept?','15 minutes from the drop. Add 15 more for £0.50. After that, the campus team is alerted and the food is kept safe.'],['Will my food still be hot?','We ping you the second your food lands in the locker. Collect within 15 minutes and it\'s at its best.'],['Who can open my door?','Only someone with your QR or PIN. Every drop and collection is time-stamped for campus security.'],['What data do you keep?','An order reference and anonymous codes. We never see what you ordered.']];
+function sHelp(){const f=FAQ;
  return `<h2 style="font-size:28px;margin:12px 0 6px">Help</h2>${hero([F('cheer','Need a hand?','Quick answers below.')])}${f.map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}<p class="muted small" style="margin-top:16px">Locker problem right now? Use the help button on the locker screen, or email hello@foodbx.co.uk</p>`}
 
 /* ---------- courier ---------- */
@@ -568,7 +762,7 @@ function renderCourier(){const aw=S.orders.filter(o=>o.status==='awaiting');cons
  if(aw.length>1)h+=`<div class="chips" style="margin-bottom:12px">${aw.map(o=>`<button class="chip" data-act="csel" data-id="${o.id}" aria-pressed="${o===sel}">${o.id}</button>`).join('')}</div>`;
  if(sel){const L=lk(sel.locker);h+=`<div class="card"><span class="muted small">Pick up</span><strong style="display:block;font-size:17px">${esc(sel.resto)}</strong><hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><span class="muted small">Drop off</span><span class="lopt" style="margin-top:6px"><img class="lthumb" src="./locker-${L.id}.webp" alt="${esc(L.name)} locker"><span><strong style="display:block;font-size:17px">${esc(L.name)} Foodbx locker</strong><span class="muted small">${esc(L.spot)}</span></span></span></div>
   <h3 class="sec">Customer note</h3><div class="notewrap" style="border-left:4px solid var(--orange)"><pre>${esc(sel.note)}</pre></div>
-  <div style="display:grid;gap:8px;margin-top:14px"><a class="cta line" style="text-decoration:none;color:#E11F26" href="https://what3words.com/${L.w3w}" target="_blank" rel="noopener">Open ///${L.w3w}</a><a class="cta" style="text-decoration:none" href="#locker" data-act="tokiosk" data-l="${sel.locker}" data-mode="courier">I'm at the locker</a></div>`}
+  <div style="display:grid;gap:8px;margin-top:14px"><a class="cta line" style="text-decoration:none;color:#E11F26" href="https://what3words.com/${L.w3w}" target="_blank" rel="noopener">Open ///${L.w3w}</a><a class="cta" style="text-decoration:none" href="#try-locker" data-act="tokiosk" data-l="${sel.locker}" data-mode="courier">I'm at the locker</a></div>`}
  else h+=`<div class="empty"><h3>No Foodbx drops waiting</h3><p>Create a code in the student app, and it appears here as the rider would see it.</p><a class="cta" style="text-decoration:none" href="#student">Go to student app</a></div>`;
  if(done.length){const o=done[0];h+=`<h3 class="sec">Rate your last drop</h3><div class="card"><strong>${o.id} · ${esc(lk(o.locker).name)}</strong><p class="muted small" style="margin:4px 0 10px">Dropped at ${fmtT(o.droppedAt)} in door ${o.door}</p><div class="chips">${['Easy to find','Screen worked first time','Hard to find','No free door','Code didn’t work'].map(t=>`<button class="chip" data-act="cfb" data-id="${o.id}" data-v="${t}">${t}</button>`).join('')}</div></div>`}
  const cv=$('#cview');cv.innerHTML=h;moodHook(cv)}
@@ -589,7 +783,7 @@ function renderKiosk(){const L=lk(S.kl);$('#ktitle').textContent=L.name+' locker
   b=`<div style="flex:1;display:grid;align-content:center;gap:10px;padding-top:12px"><span style="color:#C9CFDC">${drop?'Code accepted · '+esc(o.temp)+' '+SIZES[o.size][0].toLowerCase()+' bay':'Welcome back'}</span><div class="bigdoor">Door ${o.door}</div><h3 class="ktitle">${drop?'is open. Pop the food in and close the door.':'is open. Take your food and close the door.'}</h3><button class="kbtn alt" style="max-width:360px" data-act="kclose">I've closed the door</button></div>`}
  else if(K.mode==='rate')b=`<div style="flex:1;display:grid;align-content:center;gap:16px"><h3 class="ktitle">Enjoy! How was Foodbx today?</h3><div class="smiles">${[['Not great','M8 16.5c2-2 6-2 8 0'],['OK','M8 15.5h8'],['Great','M8 14.5c2 2.5 6 2.5 8 0']].map(([l,m],i)=>`<button data-act="krate" data-v="${i}">${face(m)}${l}</button>`).join('')}</div><button class="kback" data-act="km" data-v="idle">Skip</button></div>`;
  else if(K.mode==='thanks')b=`<div style="flex:1;display:grid;align-content:center;gap:8px"><div class="bigdoor" style="font-size:64px">Thanks!</div><h3 class="ktitle">Drop logged at ${fmtT(Date.now())}. Safe riding.</h3></div>`;
- $('#kscreen').innerHTML=`<div class="kbar"><img alt="foodbx" src="${document.querySelector('.top img').src}"><span>${esc(L.name)} · ${fmtT(Date.now())}</span></div><div class="kbody">${b}</div>`;
+ $('#kscreen').innerHTML=`<div class="kbar"><img alt="foodbx" src="${document.querySelector('.nav img').src}"><span>${esc(L.name)} · ${fmtT(Date.now())}</span></div><div class="kbody">${b}</div>`;
  renderCab();$('#sidescreen').innerHTML=adHTML('kiosk-side',K.adI+2)}
 function renderCab(){const bz=busy(S.kl);const mine=S.orders.filter(o=>o.status==='dropped'&&o.locker===S.kl).map(o=>o.door);
  $('#cab').innerHTML=COLS.map(col=>`<div class="col">${col.screen?`<div class="mini"><div style="background:var(--navy)">SCREEN</div></div>`:''}${col.sizes.map((s,i)=>{const id=col.c+(i+1);const cls=mine.includes(id)?'mine':bz.includes(id)?'busy':'';const op=K.mode==='open'&&ord(K.order)?.door===id&&ord(K.order)?.locker===S.kl;return `<div class="door ${s} ${cls} ${op?'open':''}" aria-label="Door ${id}, ${col.temp}, ${cls||'free'}">${id}<i class="t-${col.temp}"></i></div>`}).join('')}</div>`).join('')}
@@ -647,12 +841,9 @@ function renderOps(){
 /* ---------- tick, routing, events ---------- */
 function tick(){const now=Date.now();$('#clock').textContent=fmtT(now);
  document.querySelectorAll('[data-dl]').forEach(el=>{const r=+el.dataset.dl-now;if(r<=0){el.textContent='Overdue';el.classList.add('late')}else{const m=Math.floor(r/60000),s=Math.floor(r%60000/1000);el.textContent=m+':'+String(s).padStart(2,'0')}})}
-const VIEWS=['student','courier','locker','ops'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'student';
- VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v}); document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- Object.keys(lastAd).forEach(k=>delete lastAd[k]);render(v)}
-function cur(){const v=location.hash.slice(1);return VIEWS.includes(v)?v:'student'}
-function render(v=cur()){if(v==='student')renderStudent();else if(v==='courier')renderCourier();else if(v==='locker')renderKiosk();else renderOps()}
+function cur(){return 'all'}
+function renderLockers(){const g=$('#lgrid');if(!g)return;g.innerHTML=LOCKERS.map(L=>`<article class="lcard"><img src="./locker-${L.id}.webp" alt="${esc(L.name)} Foodbx locker"><div><strong>${esc(L.name)}</strong><span>${esc(L.spot)} · ${L.walk} min walk</span><span class="fr">${free(L.id).length} doors free now</span></div></article>`).join('')}
+function render(){renderStudent();renderKiosk();renderLockers()}
 function gen(){const d=S.draft;let cc;do cc=digits(6);while(S.orders.some(o=>o.cc===cc&&o.status==='awaiting'));
  const o={id:'FBX-'+digits(4),locker:d.locker,platform:d.platform,size:d.size,temp:d.temp,cc,pin:digits(4),tk:Math.random().toString(36).slice(2,12),createdAt:Date.now(),status:'awaiting',resto:RESTOS[Math.floor(Math.random()*RESTOS.length)]};
  o.note=noteText(o,S.noteKind);S.orders.unshift(o);S.cur=o.id;S.sv='order';S.courierSel=o.id;log('code',o,`Code issued for ${o.id} (${plat(o.platform).name})`);save()}
@@ -673,27 +864,43 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case 'sendfb':{const o=ord(id);o.fb={...S.fbDraft,c:($('#fbc')?.value||'').trim()};S.fbDraft=null;log('feedback',o,`Student rated ${o.id} ${o.fb.s}/5`);toast('<b>Thanks!</b> Your feedback went to the campus team.');break}
  case 'csel':S.courierSel=id;break;
  case 'cfb':{const o=ord(id);o.cfb=v;log('feedback',o,`Rider feedback: ${v}`);toast('<b>Thanks, rider.</b> Feedback logged.');break}
- case 'tokiosk':S.kl=t.dataset.l;K.mode=t.dataset.mode||'collect';K.entry='';K.msg='';save();return;
+ case 'tokiosk':e.preventDefault();S.kl=t.dataset.l;K.mode=t.dataset.mode||'collect';K.entry='';K.msg='';save();render();document.getElementById('try-locker').scrollIntoView({behavior:'smooth',block:'start'});return;
  case 'kl':S.kl=v;K.mode='idle';K.entry='';K.msg='';break;
  case 'km':K.mode=v;K.entry='';K.msg='';break;
  case 'kd':if(K.entry.length<(K.mode==='courier'?6:4))K.entry+=v;K.msg='';break;
  case 'kdel':K.entry=K.entry.slice(0,-1);break;
  case 'kok':kOk();break;
  case 'scan':collect(ord(id),'QR');break;
- case 'kclose':{const o=ord(K.order);log('close',o,`Door ${o.door} closed`);K.mode=K.open==='drop'?'thanks':'rate';if(K.mode==='thanks')setTimeout(()=>{if(K.mode==='thanks'){K.mode='idle';cur()==='locker'&&renderKiosk()}},2600);break}
+ case 'kclose':{const o=ord(K.order);log('close',o,`Door ${o.door} closed`);K.mode=K.open==='drop'?'thanks':'rate';if(K.mode==='thanks')setTimeout(()=>{if(K.mode==='thanks'){K.mode='idle';renderKiosk()}},2600);break}
  case 'krate':{const o=ord(K.order);log('feedback',o,`Kiosk rating: ${['Not great','OK','Great'][+v]}`);K.mode='idle';toast('<b>Thanks!</b> Rate it properly in the app too.');break}
  case 'phase':S.phase=v;break;
+ case 'store':e.preventDefault();toast('<b>Coming soon.</b> Foodbx launches on campuses in early 2027.');return;
+ case 'mood':heroGo(+v,true);return;
  case 'adclick':{const m=S.media[t.dataset.slot]||(S.media[t.dataset.slot]={i:0,c:0});m.c++;toast('<b>Offer opened.</b> Click logged for the advertiser (demo).');break}
  case 'reset':S=fresh();Object.assign(K,{mode:'idle',entry:'',msg:'',open:null,order:null});try{localStorage.removeItem('foodbx.v1')}catch(_){}toast('Demo reset.');break}
  save();render()});
-document.addEventListener('keydown',e=>{if(cur()!=='locker'||!['courier','collect'].includes(K.mode)||e.target.closest('input,textarea'))return;
+document.addEventListener('keydown',e=>{if(!['courier','collect'].includes(K.mode)||e.target.closest('input,textarea'))return;
  if(/^\d$/.test(e.key)){if(K.entry.length<(K.mode==='courier'?6:4))K.entry+=e.key;K.msg=''}else if(e.key==='Backspace')K.entry=K.entry.slice(0,-1);else if(e.key==='Enter')kOk();else return;e.preventDefault();save();renderKiosk()});
-addEventListener('hashchange',route);
 addEventListener('storage',()=>{S=load();render()});
 setInterval(tick,1000);
-setInterval(()=>{if(cur()==='locker'&&K.mode==='idle'){K.adI++;renderKiosk()}},7000);
-setInterval(()=>{if(cur()==='ops')renderOps()},15000);
-route();
+setInterval(()=>{if(K.mode==='idle'){K.adI++;renderKiosk()}},7000);
+
+const STORES=`<a class="store" href="#download" data-act="store" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="store" href="#download" data-act="store" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5v17l13-8.5z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>`;
+document.querySelectorAll('[data-stores]').forEach(el=>el.innerHTML=STORES);
+const HM=[['Starving.','Order placed. Hang tight.','Hangry'],['Pasting my code…','Code 482 173 copied','Scheming'],["IT'S HERE!",'Door B2 is open','Excited'],['Mmm. Worth it.','Collected · rate your drop?','Happy']];
+const hs=$('#heroStage');const hf=hs.querySelectorAll('.mface');let hi=0,hold=0;
+hs.querySelector('.moodchips').innerHTML=HM.map((m,i)=>`<button data-act="mood" data-v="${i}" aria-pressed="${i===0}">${m[2]}</button>`).join('');
+function setStage(stage,i,txt){stage.querySelectorAll('.mface').forEach((f,j)=>f.classList.toggle('on',j===i));const b=stage.querySelector('.bubble');if(b.textContent!==txt){b.textContent=txt;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
+function heroGo(i,user){hi=i;setStage(hs,i,HM[i][0]);$('#heroNote').textContent=HM[i][1];hs.querySelectorAll('.moodchips button').forEach((c,j)=>c.setAttribute('aria-pressed',j===i));if(user)hold=Date.now()+8000}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!calm)setInterval(()=>{if(Date.now()>hold)heroGo((hi+1)%4)},2600);
+const HB=['Need. Food. Now.','Code pasted. Heh.',"PING! It's here!",'Best. Dinner. Ever.'];
+const ws=$('#howStage');
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const i=+en.target.dataset.m;document.querySelectorAll('.stepx').forEach(x=>x.classList.toggle('on',x===en.target));setStage(ws,i,HB[i])}})},{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.stepx').forEach(x=>io.observe(x));document.querySelector('.stepx').classList.add('on');
+$('#dgrid').innerHTML=ADS.map((a,i)=>adHTML('site-deals-'+i,i)).join('');
+$('#faqlist').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+render();
 }
 </script>
 </body>
