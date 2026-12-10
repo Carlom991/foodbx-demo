@@ -89,7 +89,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .lrow strong{display:block;font-size:15px}.lrow span{font-size:13px;color:var(--soft)}
 .free{font-weight:700;font-size:14px;white-space:nowrap}
 .dots{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}.dots i{width:8px;height:8px;border-radius:50%;display:block}
-.t-Chilled{background:var(--chill)}.t-Heated{background:var(--orange)}.t-Ambient{background:var(--sun)}
+.t-Ambient{background:var(--sun)}
 .active{background:var(--navy);color:#fff;border:0;border-radius:20px;padding:16px;display:grid;gap:6px;text-align:left;width:100%;margin-bottom:12px}
 .active .k{font-size:13px;color:#C9CFDC}.active strong{font-family:"Bricolage Grotesque";font-size:22px}
 .active .bar{height:6px;border-radius:3px;background:#2a3a63;overflow:hidden}.active .bar i{display:block;height:100%;background:var(--orange)}
@@ -157,6 +157,11 @@ details.faq{border-bottom:1px solid var(--line);padding:12px 0}details.faq summa
 .gimg.cut{height:230px;width:auto;filter:drop-shadow(0 14px 18px rgba(20,33,61,.25))}
 .gimg.photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px}
 @media(max-width:900px){.gimg{display:none}}
+.pinform{display:flex;gap:8px}
+.pinform input{flex:1;min-width:0;font:800 20px "Bricolage Grotesque",sans-serif;letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);color:var(--ink);min-height:52px}
+.pinform .cta{width:auto;padding:0 18px;font-size:16px;min-height:52px;flex:none}
+.pinval{font:800 34px "Bricolage Grotesque",sans-serif;letter-spacing:.14em;margin:2px 0}
+.pinok{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font-size:14px;color:#C9CFDC}
 .linkbtn{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:14px;padding:10px;min-height:44px}
 </style><style>
 .ad{position:relative;border-radius:20px;overflow:hidden;padding:14px 10px 14px 16px;text-align:left;border:0;width:100%;margin-top:18px;isolation:isolate;container-type:inline-size;display:block;transition:transform .2s}
@@ -425,7 +430,7 @@ table.log tr.seed td{color:var(--soft)}
       <div class="stepsx">
         <div class="stepx" data-m="0"><span class="num">1</span><h3>Grab a locker code</h3><p>Open Foodbx, pick your nearest locker and get a one-time courier code with a what3words pin. Takes ten seconds.</p></div>
         <div class="stepx" data-m="1"><span class="num">2</span><h3>Paste it in your order</h3><p>Order on Deliveroo, Uber Eats or Just Eat as normal. One tap copies the note for your rider: code, pin, done.</p></div>
-        <div class="stepx" data-m="2"><span class="num">3</span><h3>Ping! It's in the box</h3><p>Your rider types the code, a door pops, they're gone in under a minute. You get the ping and a QR to open your door.</p></div>
+        <div class="stepx" data-m="2"><span class="num">3</span><h3>Ping! It's in the box</h3><p>Your rider types the code, a door pops, they're gone in under a minute. Got a delivery PIN from your app? The locker shows it to them only once your food's inside. You get the ping and a QR to open your door.</p></div>
         <div class="stepx" data-m="3"><span class="num">4</span><h3>Scan. Grab. Eat.</h3><p>You've got 15 minutes to collect. Lecture overran? Add 15 more for 50p. Then rate it.</p></div>
       </div>
       <div class="stick">
@@ -588,13 +593,13 @@ const LOCKERS=[
  {id:'SU',name:"Students' Union",spot:'SU plaza, by the bike racks',walk:4,w3w:'velvet.harbour.minds'},
  {id:'NH',name:'North Halls',spot:'Gatehouse, North Halls',walk:6,w3w:'pebble.rocket.lions'},
  {id:'SV',name:'Sports Village',spot:'Main car park entrance',walk:9,w3w:'quiet.mango.signal'}];
-const COLS=[{c:'A',temp:'Chilled',sizes:['S','S','S','S','M']},{c:'B',temp:'Heated',sizes:['M','M','M']},{c:'C',temp:'Ambient',sizes:['S','S'],screen:1},{c:'D',temp:'Ambient',sizes:['M','M','M']},{c:'E',temp:'Ambient',sizes:['L','L']}];
+const COLS=[{c:'A',temp:'Ambient',sizes:['S','S','S','S','M']},{c:'B',temp:'Ambient',sizes:['M','M','M']},{c:'C',temp:'Ambient',sizes:['S','S'],screen:1},{c:'D',temp:'Ambient',sizes:['M','M','M']},{c:'E',temp:'Ambient',sizes:['L','L']}];
 const DOORS=COLS.flatMap(col=>col.sizes.map((s,i)=>({id:col.c+(i+1),size:s,temp:col.temp})));
 const SEED_BUSY={LIB:['A2','B1','D3','E1'],SU:['B2','D1'],NH:['A1','A3','B3','C2','D2','E2'],SV:['D1']};
 const PLATFORMS=[{id:'deliveroo',name:'Deliveroo',where:'the note for your rider'},{id:'ubereats',name:'Uber Eats',where:'the delivery instructions'},{id:'justeat',name:'Just Eat',where:'the note for the courier'},{id:'dominos',name:"Domino's",where:'the delivery instructions'},{id:'papajohns',name:"Papa John's",where:'the delivery instructions'},{id:'other',name:'Other app',where:'the delivery notes'}];
 const SIZES={S:['Small','Drinks, snacks'],M:['Medium','Single meal'],L:['Large','Group order']};
 const RANK={S:1,M:2,L:3};
-const TEMPS=['Heated','Ambient','Chilled'];
+const TEMPS=['Ambient'];
 const RESTOS=["Nonna's Slice",'Bao Down','Green Bowl Co','Smash Shack','Curry Corner','Taco Rio'];
 const ADS=[
  {id:'brew',brand:'Brightbean Coffee',head:'Fuel the all-nighter.',line:'Flat white £1.80 with your Foodbx QR.',cta:'Save offer',tag:'£1.80',shade:'#2a1708',ink:'#fff'},
@@ -606,8 +611,8 @@ const SLOTNAME={'kiosk-main':'Locker main screen','kiosk-side':'Locker side scre
 const BASE_H=[6,14,22,12,8,9,11,18,31,34,26,15,6];
 const BASE_PLAT={deliveroo:87,ubereats:70,justeat:38,dominos:11,papajohns:6,other:0};
 const SEED_FB=[{s:5,tags:['Food hot','Quick'],c:'Got out of my seminar and it was still hot. Brilliant.',who:'Student · Library Hub'},{s:4,tags:['Easy to find'],c:'Took a sec to find the SU one at night, the light helps.',who:'Student · SU'},{s:5,tags:['Easy to find','Screen worked first time'],c:'Way faster than finding flat 4C.',who:'Rider · North Halls'}];
-const fresh=()=>({orders:[],events:[],media:{},sv:'home',cur:null,draft:{locker:'LIB',platform:'deliveroo',size:'M',temp:'Heated'},noteKind:'full',courierSel:null,phase:'free',kl:'LIB'});
-let S=load();
+const fresh=()=>({orders:[],events:[],media:{},sv:'home',cur:null,draft:{locker:'LIB',platform:'deliveroo',size:'M',temp:'Ambient'},noteKind:'full',courierSel:null,phase:'free',kl:'LIB'});
+let S=load();S.draft.temp='Ambient';S.orders.forEach(o=>o.temp='Ambient');
 const K={mode:'idle',entry:'',msg:'',open:null,order:null,adI:0};
 const lastAd={};
 function load(){try{const j=JSON.parse(localStorage.getItem('foodbx.v1'));if(j&&Array.isArray(j.orders))return Object.assign(fresh(),j)}catch(e){}return fresh()}
@@ -627,7 +632,7 @@ function log(type,o,text){S.events.unshift({t:Date.now(),type,locker:o?o.locker:
 function deadline(o){return o.droppedAt+(HOLD+(o.ext?15:0))*MIN}
 function noteText(o,kind){const L=lk(o.locker);
  if(kind==='short')return `FOODBX LOCKER ${L.name} ///${L.w3w} Courier code ${o.cc}: type it on the locker screen, a door opens. Please don't enter the building.`;
- return `FOODBX SMART LOCKER. Please don't enter the building.\nLocker: ${L.name}, ${L.spot}\nFind it: https://w3w.co/${L.w3w}\nCourier code: ${o.cc}\nType the code on the locker screen, a door opens. Pop the food in and close the door. Thanks!`}
+ return `FOODBX SMART LOCKER. Please don't enter the building.\nLocker: ${L.name}, ${L.spot}\nFind it: https://w3w.co/${L.w3w}\nCourier code: ${o.cc}\nType the code on the locker screen, a door opens. Pop the food in and close the door. Delivery PIN? It shows on the locker screen once the door is closed. Thanks!`}
 function addrText(o){return `${lk(o.locker).name} Foodbx locker, ${CAMPUS.name}, ${CAMPUS.addr}`}
 
 let toastT;
@@ -705,7 +710,7 @@ function sHome(){
  <button class="cta" data-act="sv" data-v="new">Get a locker code</button>
  <p class="hand" style="text-align:center;margin:8px 0 0">works with Deliveroo, Uber Eats, Just Eat & more</p>
  <h3 class="sec">Lockers near you</h3>
- <div class="list">${LOCKERS.map(L=>{const f=free(L.id);const temps=TEMPS.filter(t=>f.some(d=>d.temp===t));return `<button class="card lrow" data-act="newat" data-l="${L.id}"><span class="pin"><img src="./locker-${L.id}.webp" alt="${esc(L.name)} locker"></span><span><strong>${esc(L.name)}</strong><span>${L.walk} min walk · ${esc(L.spot)}</span></span><span class="free">${f.length} free<span class="dots">${temps.map(t=>`<i class="t-${t}" title="${t}"></i>`).join('')}</span></span></button>`}).join('')}</div>
+ <div class="list">${LOCKERS.map(L=>{const f=free(L.id);return `<button class="card lrow" data-act="newat" data-l="${L.id}"><span class="pin"><img src="./locker-${L.id}.webp" alt="${esc(L.name)} locker"></span><span><strong>${esc(L.name)}</strong><span>${L.walk} min walk · ${esc(L.spot)}</span></span><span class="free">${f.length} free</span></button>`}).join('')}</div>
  ${adHTML('app-home',Math.floor(Date.now()/60000))}`}
 function sNew(){const d=S.draft;
  const temps=TEMPS.map(t=>{const n=fits(d.locker,d.size,t).length;return `<button class="opt" data-act="draft" data-k="temp" data-v="${t}" aria-pressed="${d.temp===t}" ${n?'':'disabled'}><strong>${t}</strong><small>${n?n+' free':'Full'}</small></button>`}).join('');
@@ -714,13 +719,13 @@ function sNew(){const d=S.draft;
  <h3 class="sec">Which locker?</h3><div class="choice">${LOCKERS.map(L=>`<button class="opt" data-act="draft" data-k="locker" data-v="${L.id}" aria-pressed="${d.locker===L.id}"><span class="lopt"><img class="lthumb" src="./locker-${L.id}.webp" alt=""><span><strong>${esc(L.name)}</strong><br><small>${esc(L.spot)}</small></span></span><small>${L.walk} min</small></button>`).join('')}</div>
  <h3 class="sec">Ordering on</h3><div class="chips">${PLATFORMS.map(p=>`<button class="chip" data-act="draft" data-k="platform" data-v="${p.id}" aria-pressed="${d.platform===p.id}">${esc(p.name)}</button>`).join('')}</div>
  <h3 class="sec">Bay size</h3><div class="seg">${Object.entries(SIZES).map(([k,[n,s]])=>`<button class="opt" data-act="draft" data-k="size" data-v="${k}" aria-pressed="${d.size===k}"><strong>${n}</strong><small>${s}</small></button>`).join('')}</div>
- <h3 class="sec">Keep it</h3><div class="seg">${temps}</div>
+ 
  <div style="margin-top:22px"><button class="cta" data-act="gen" ${okNow?'':'disabled'}>${okNow?'Create my code':'No bay free, try another option'}</button></div>`}
 function stepsFor(o){const L=lk(o.locker);const s=o.status;const on=i=>(['awaiting','dropped','collected'].indexOf(s)+1)>=i?'on':'';
  return `<div class="track"><div class="on">Code made</div><div class="${on(2)}">Courier drop</div><div class="${on(2)}">In locker</div><div class="${on(3)}">Collected</div></div>`}
 function sOrder(){const o=ord(S.cur);if(!o){S.sv='home';return sHome()}const L=lk(o.locker);const P=plat(o.platform);
  if(o.status==='awaiting'){const note=noteText(o,S.noteKind);
-  return `${back()}${hero([F('hangry','Waiting on your food…','Copy the note into '+P.name+', then sit tight.'),F('grad','Note pasted?','We\'ll ping you the second it lands.')])}<span class="muted small">${o.id} · ${esc(P.name)} · ${SIZES[o.size][0]} ${o.temp.toLowerCase()} bay</span>
+  return `${back()}${hero([F('hangry','Waiting on your food…','Copy the note into '+P.name+', then sit tight.'),F('grad','Note pasted?','We\'ll ping you the second it lands.')])}<span class="muted small">${o.id} · ${esc(P.name)} · ${SIZES[o.size][0]} bay</span>
   ${stepsFor(o)}
   <div class="card" style="text-align:center"><img src="./locker-${L.id}.webp" alt="${esc(L.name)} locker" style="width:100%;height:120px;object-fit:cover;object-position:center 40%;border-radius:12px;margin-bottom:10px;display:block"><span class="muted small">Courier code</span><div class="codebig">${fmtCode(o.cc)}</div>
   <a class="w3w" href="https://what3words.com/${L.w3w}" target="_blank" rel="noopener"><b>///</b>${L.w3w}</a><span class="muted small">${esc(L.name)} · ${esc(L.spot)}</span></div>
@@ -729,13 +734,16 @@ function sOrder(){const o=ord(S.cur);if(!o){S.sv='home';return sHome()}const L=l
   <div class="meta"><span>${note.length} characters</span><span>${S.noteKind==='short'?'For apps with small note boxes':'Best for riders'}</span></div>
   <div style="display:grid;gap:8px;margin-top:12px"><button class="cta" data-act="copynote">Copy note for the rider</button><button class="cta line" data-act="copyaddr">Copy locker address</button></div>
   <h3 class="sec">In ${esc(P.name)}</h3><ol class="howto"><li>Set the delivery address to the locker (paste the address above).</li><li>Paste the note into ${esc(P.where)}.</li><li>Order as normal. We'll ping you the second it lands.</li></ol>
+  <h3 class="sec">Delivery PIN</h3>
+  ${o.dpin?`<div class="card" style="text-align:center"><span class="muted small">${esc(P.name)} delivery PIN</span><div class="pinval">${esc(o.dpin)}</div><p class="muted small" style="margin:0 0 4px">Your rider only sees this on the locker screen after they've closed the door with your food inside.</p><button class="linkbtn" data-act="dpinedit" data-id="${o.id}">Change or remove</button></div>`
+  :`<div class="card"><p style="margin:0 0 10px;font-size:14px">Did ${esc(P.name)} give you a code to confirm delivery? Add it here. We'll show it to your rider only once your food is in the locker.</p><div class="pinform"><input id="dpin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="e.g. 4821" aria-label="${esc(P.name)} delivery PIN" value="${esc(S.dpinDraft||'')}"><button class="cta navy" data-act="dpinsave" data-id="${o.id}">Add PIN</button></div></div>`}
   ${adHTML('app-wait',o.cc.charCodeAt(1))}
   <p style="text-align:center"><button class="linkbtn" data-act="cancel" data-id="${o.id}">Cancel this code</button></p>`}
  if(o.status==='dropped'){return `${back()}${hero([F('cheer',"It's here!",'Door '+o.door+' at '+L.name+'. Scan your QR.'),F('grad','Grab and go','Back to it in two minutes.')])}${stepsFor(o)}
   <div class="ready"><span class="small" style="color:#C9CFDC">${o.id} · ${esc(L.name)}</span><h3>Your food is in door ${o.door}</h3>
   <div class="qr" data-t="${o.tk}" aria-label="Unlock QR code"></div>
   <div class="pinrow">or type PIN <b>${o.pin}</b></div>
-  <div style="margin-top:10px"><span class="small" style="color:#C9CFDC">Collect within</span><div class="count" data-dl="${deadline(o)}">--:--</div></div></div>
+  <div style="margin-top:10px"><span class="small" style="color:#C9CFDC">Collect within</span><div class="count" data-dl="${deadline(o)}">--:--</div></div>${o.dpin?`<div class="pinok">✓ ${esc(P.name)} delivery PIN given to your rider after drop-off</div>`:''}</div>
   <div style="display:grid;gap:8px;margin-top:12px">
    ${o.ext?'<p class="muted small" style="text-align:center;margin:0">Extended by 15 minutes ✓</p>':`<button class="cta navy" data-act="ext" data-id="${o.id}">Running late? +15 min for £0.50</button>`}
    <a class="cta line" style="text-decoration:none" href="https://what3words.com/${L.w3w}" target="_blank" rel="noopener">Directions: ///${L.w3w}</a>
@@ -751,7 +759,7 @@ function sOrder(){const o=ord(S.cur);if(!o){S.sv='home';return sHome()}const L=l
  return `${back('orders')}<div class="empty"><h3>Code cancelled</h3><p>${o.id} can no longer open a door.</p></div>`}
 function sOrders(){const os=S.orders;
  return `<h2 style="font-size:28px;margin:12px 0 14px">Your orders</h2>${hero([F('cheer','Every drop, logged.','Tap an order to see it again.')])}${os.length?`<div class="list">${os.map(o=>`<button class="card ord" data-act="open" data-id="${o.id}"><strong>${esc(lk(o.locker).name)}</strong><span class="badge ${o.status}">${{awaiting:'Waiting',dropped:'Ready',collected:'Collected',cancelled:'Cancelled'}[o.status]}</span><span class="muted small">${o.id} · ${esc(plat(o.platform).name)} · ${fmtT(o.createdAt)}</span><span class="small" style="color:var(--orange)">${o.fb?'★'.repeat(o.fb.s):''}</span></button>`).join('')}</div>`:`<div class="empty"><h3>No orders yet</h3><p>Make your first locker code and it'll show up here.</p><button class="cta" data-act="sv" data-v="new">Get a locker code</button></div>`}`}
-const FAQ=[['Do I need a different food app?','No. Order in Deliveroo, Uber Eats, Just Eat or any app with a notes box. Foodbx just gives you the code to paste in.'],['What if my courier ignores the note?','Most riders follow it, and the address is set to the locker. If they call, tell them the code and point them to the what3words pin.'],['How long is my food kept?','15 minutes from the drop. Add 15 more for £0.50. After that, the campus team is alerted and the food is kept safe.'],['Will my food still be hot?','We ping you the second your food lands in the locker. Collect within 15 minutes and it\'s at its best.'],['Who can open my door?','Only someone with your QR or PIN. Every drop and collection is time-stamped for campus security.'],['What data do you keep?','An order reference and anonymous codes. We never see what you ordered.']];
+const FAQ=[['Do I need a different food app?','No. Order in Deliveroo, Uber Eats, Just Eat or any app with a notes box. Foodbx just gives you the code to paste in.'],['What if my courier ignores the note?','Most riders follow it, and the address is set to the locker. If they call, tell them the code and point them to the what3words pin.'],['How long is my food kept?','15 minutes from the drop. Add 15 more for £0.50. After that, the campus team is alerted and the food is kept safe.'],['Will my food still be hot?','We ping you the second your food lands in the locker. Collect within 15 minutes and it\'s at its best.'],['What if my food app gives me a delivery PIN?','Add it to your Foodbx order after you order. The locker only shows it to your rider once your food is inside and the door is closed, so the delivery is confirmed when it\'s really there.'],['Who can open my door?','Only someone with your QR or PIN. Every drop and collection is time-stamped for campus security.'],['What data do you keep?','An order reference and anonymous codes. We never see what you ordered.']];
 function sHelp(){const f=FAQ;
  return `<h2 style="font-size:28px;margin:12px 0 6px">Help</h2>${hero([F('cheer','Need a hand?','Quick answers below.')])}${f.map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}<p class="muted small" style="margin-top:16px">Locker problem right now? Use the help button on the locker screen, or email hello@foodbx.co.uk</p>`}
 
@@ -780,13 +788,15 @@ function renderKiosk(){const L=lk(S.kl);$('#ktitle').textContent=L.name+' locker
  else if(K.mode==='collect'){const here=S.orders.filter(o=>o.status==='dropped'&&o.locker===S.kl);
   b=`<button class="kback" data-act="km" data-v="idle">‹ Back</button><h3 class="ktitle">Collect your food</h3><div class="ksplit"><div class="scanbox"><strong>Hold your QR up to the scanner</strong><span class="small" style="color:#C9CFDC">Demo: tap a phone to scan it</span>${here.length?here.map(o=>`<button class="scanbtn" data-act="scan" data-id="${o.id}">Scan Sam's QR · ${o.id}</button>`).join(''):'<span class="small" style="color:#C9CFDC">No demo orders waiting in this locker yet.</span>'}</div><div><strong style="display:block;margin-bottom:8px">Or type your PIN</strong>${kpad(4)}</div></div>`}
  else if(K.mode==='open'){const o=ord(K.order);const drop=K.open==='drop';
-  b=`<div style="flex:1;display:grid;align-content:center;gap:10px;padding-top:12px"><span style="color:#C9CFDC">${drop?'Code accepted · '+esc(o.temp)+' '+SIZES[o.size][0].toLowerCase()+' bay':'Welcome back'}</span><div class="bigdoor">Door ${o.door}</div><h3 class="ktitle">${drop?'is open. Pop the food in and close the door.':'is open. Take your food and close the door.'}</h3><button class="kbtn alt" style="max-width:360px" data-act="kclose">I've closed the door</button></div>`}
+  b=`<div style="flex:1;display:grid;align-content:center;gap:10px;padding-top:12px"><span style="color:#C9CFDC">${drop?'Code accepted · '+SIZES[o.size][0].toLowerCase()+' bay':'Welcome back'}</span><div class="bigdoor">Door ${o.door}</div><h3 class="ktitle">${drop?'is open. Pop the food in and close the door.':'is open. Take your food and close the door.'}</h3><button class="kbtn alt" style="max-width:360px" data-act="kclose">I've closed the door</button></div>`}
  else if(K.mode==='rate')b=`<div style="flex:1;display:grid;align-content:center;gap:16px"><h3 class="ktitle">Enjoy! How was Foodbx today?</h3><div class="smiles">${[['Not great','M8 16.5c2-2 6-2 8 0'],['OK','M8 15.5h8'],['Great','M8 14.5c2 2.5 6 2.5 8 0']].map(([l,m],i)=>`<button data-act="krate" data-v="${i}">${face(m)}${l}</button>`).join('')}</div><button class="kback" data-act="km" data-v="idle">Skip</button></div>`;
+ else if(K.mode==='pin'){const o=ord(K.order);b=`<div style="flex:1;display:grid;align-content:center;gap:10px"><span style="color:#C9CFDC">Door ${o.door} closed · drop logged at ${fmtT(o.droppedAt)}</span><h3 class="ktitle">${esc(plat(o.platform).name)} delivery PIN</h3><div class="bigdoor" style="letter-spacing:.12em">${esc(o.dpin)}</div><p style="margin:0;color:#C9CFDC;font-size:17px">Enter this in your rider app to complete the delivery.</p><button class="kbtn alt" style="max-width:360px" data-act="kpindone">Done</button></div>`}
  else if(K.mode==='thanks')b=`<div style="flex:1;display:grid;align-content:center;gap:8px"><div class="bigdoor" style="font-size:64px">Thanks!</div><h3 class="ktitle">Drop logged at ${fmtT(Date.now())}. Safe riding.</h3></div>`;
  $('#kscreen').innerHTML=`<div class="kbar"><img alt="foodbx" src="${document.querySelector('.nav img').src}"><span>${esc(L.name)} · ${fmtT(Date.now())}</span></div><div class="kbody">${b}</div>`;
  renderCab();$('#sidescreen').innerHTML=adHTML('kiosk-side',K.adI+2)}
 function renderCab(){const bz=busy(S.kl);const mine=S.orders.filter(o=>o.status==='dropped'&&o.locker===S.kl).map(o=>o.door);
- $('#cab').innerHTML=COLS.map(col=>`<div class="col">${col.screen?`<div class="mini"><div style="background:var(--navy)">SCREEN</div></div>`:''}${col.sizes.map((s,i)=>{const id=col.c+(i+1);const cls=mine.includes(id)?'mine':bz.includes(id)?'busy':'';const op=K.mode==='open'&&ord(K.order)?.door===id&&ord(K.order)?.locker===S.kl;return `<div class="door ${s} ${cls} ${op?'open':''}" aria-label="Door ${id}, ${col.temp}, ${cls||'free'}">${id}<i class="t-${col.temp}"></i></div>`}).join('')}</div>`).join('')}
+ $('#cab').innerHTML=COLS.map(col=>`<div class="col">${col.screen?`<div class="mini"><div style="background:var(--navy)">SCREEN</div></div>`:''}${col.sizes.map((s,i)=>{const id=col.c+(i+1);const cls=mine.includes(id)?'mine':bz.includes(id)?'busy':'';const op=K.mode==='open'&&ord(K.order)?.door===id&&ord(K.order)?.locker===S.kl;return `<div class="door ${s} ${cls} ${op?'open':''}" aria-label="Door ${id}, ${cls||'free'}">${id}</div>`}).join('')}</div>`).join('')}
+function toThanks(){K.mode='thanks';setTimeout(()=>{if(K.mode==='thanks'){K.mode='idle';renderKiosk()}},2600)}
 function kOk(){const e=K.entry;
  if(K.mode==='courier'){if(e.length<6){K.msg='Enter all 6 digits';return}
   const o=S.orders.find(x=>x.cc===e&&x.status==='awaiting');
@@ -828,7 +838,7 @@ function renderOps(){
  <div class="kpi"><div class="l">Average rating</div><div class="v">${rating}★</div><div class="d">${148+fbs.length} ratings</div></div>
  <div class="kpi"><div class="l">Screen impressions</div><div class="v">${imps.toLocaleString('en-GB')}</div><div class="d">5 media slots</div></div></div>
  <div class="ogrid">
- <div class="card w8"><h3>Drops by hour</h3><div class="hours">${hrs.map((v,i)=>`<div><i style="height:${v/mx*100}%">${live[i]?`<b style="height:${live[i]/v*100}%"></b>`:''}</i><span>${i+11}</span></div>`).join('')}</div><p class="muted small" style="margin:10px 0 0">Evening peak 19:00–21:00 sets how many heated bays each site needs.</p></div>
+ <div class="card w8"><h3>Drops by hour</h3><div class="hours">${hrs.map((v,i)=>`<div><i style="height:${v/mx*100}%">${live[i]?`<b style="height:${live[i]/v*100}%"></b>`:''}</i><span>${i+11}</span></div>`).join('')}</div><p class="muted small" style="margin:10px 0 0">Evening peak 19:00–21:00 sets how many doors each site needs.</p></div>
  <div class="card w4"><h3>Today's revenue</h3><table class="money"><tr><td>Door fees${S.phase==='free'?' (free phase)':` (${totalDrops} × £1)`}</td><td>${gbp(doorRev)}</td></tr><tr><td>Retail media (est. £${CPM} CPM)</td><td>${gbp(mediaRev)}</td></tr><tr><td>Extensions (${exts} × £0.50)</td><td>${gbp(extRev)}</td></tr><tr class="t"><td>Total</td><td>${gbp(tot)}</td></tr><tr><td class="muted">University share (20% of media)</td><td>${gbp(mediaRev*.2)}</td></tr></table>${S.phase==='free'?`<p class="muted small" style="margin:10px 0 0">At £1 per door, today would earn ${gbp(totalDrops)} from platforms.</p>`:''}</div>
  <div class="card w6"><h3>Platform mix (leverage for phase 2)</h3>${PLATFORMS.filter(p=>pc[p.id]).map(p=>`<div class="hbar"><span>${esc(p.name)}</span><span class="tr"><i style="width:${pc[p.id]/pmax*100}%"></i></span><b>${pc[p.id]}</b></div>`).join('')}</div>
  <div class="card w6"><h3>Locker occupancy now</h3>${LOCKERS.map(L=>{const b=busy(L.id).length;return `<div class="hbar"><span>${esc(L.name)}</span><span class="tr"><i style="width:${b/DOORS.length*100}%;background:var(--navy)"></i></span><b>${b}/${DOORS.length}</b></div>`}).join('')}<p class="muted small" style="margin:10px 0 0">North Halls runs hottest; first candidate for a second unit.</p></div>
@@ -871,7 +881,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case 'kdel':K.entry=K.entry.slice(0,-1);break;
  case 'kok':kOk();break;
  case 'scan':collect(ord(id),'QR');break;
- case 'kclose':{const o=ord(K.order);log('close',o,`Door ${o.door} closed`);K.mode=K.open==='drop'?'thanks':'rate';if(K.mode==='thanks')setTimeout(()=>{if(K.mode==='thanks'){K.mode='idle';renderKiosk()}},2600);break}
+ case 'kclose':{const o=ord(K.order);log('close',o,`Door ${o.door} closed`);
+  if(K.open==='drop'&&o.dpin){K.mode='pin';log('dpin',o,`${plat(o.platform).name} delivery PIN shown to courier after door closed`);toast(`<b>Delivered.</b> Your rider has your ${esc(plat(o.platform).name)} PIN to confirm it.`)}
+  else if(K.open==='drop')toThanks();else K.mode='rate';break}
+ case 'kpindone':toThanks();break;
+ case 'dpinsave':{const o=ord(id);const v=($('#dpin')?.value||'').trim().toUpperCase().replace(/\s+/g,'');if(!/^[A-Z0-9]{3,8}$/.test(v)){toast('<b>Check the PIN.</b> Use 3 to 8 letters or numbers.');return}o.dpin=v;S.dpinDraft='';log('dpin',o,`Student added ${plat(o.platform).name} delivery PIN to ${o.id}`);toast('<b>PIN saved.</b> Your rider sees it once your food is in the locker.');break}
+ case 'dpinedit':{const o=ord(id);S.dpinDraft=o.dpin;o.dpin=null;break}
  case 'krate':{const o=ord(K.order);log('feedback',o,`Kiosk rating: ${['Not great','OK','Great'][+v]}`);K.mode='idle';toast('<b>Thanks!</b> Rate it properly in the app too.');break}
  case 'phase':S.phase=v;break;
  case 'store':e.preventDefault();toast('<b>Coming soon.</b> Foodbx launches on campuses in early 2027.');return;
